@@ -28429,6 +28429,11 @@ ${memoryList}`;
             messages.splice(0, messages.length, ...projectBotPerspective(messages, opts?.botId));
         }
 
+        // Snapshot the clean messages before ephemeralContext / QuickChat
+        // screen context injection so pre-turn tool/skill/memory analysis
+        // inspects the user's actual prompt rather than injected boilerplate.
+        const analysisMessages: UIMessage[] = [...messages];
+
         // Inject ephemeral context (platformHint, groupChatContext, etc.) into the last user message.
         // This context is NOT stored in DB — it's only included in the current AI request.
         // This prevents the "snowball" effect where each stored message carries its own copy
@@ -28900,6 +28905,7 @@ ${memoryList}`;
             savedUserMessageId,
             withUserMessage: !!userMessage,
             messages,
+            analysisMessages,
             abortController,
             workspacePath,
             workspaceHostId,
@@ -29012,9 +29018,12 @@ ${memoryList}`;
         const effectiveProviderType = pluginSdkType || databaseProviderModelType;
 
         // === PARALLEL ANALYSIS SETUP: Extract common data for tool/memory/skill analysis ===
-        // Get user message text for analysis (shared by all three operations)
-        const analysisLastUserMsgIndex = [...turn.messages].reverse().findIndex(m => m.role === 'user');
-        const lastUserMessageForAnalysis = analysisLastUserMsgIndex >= 0 ? turn.messages[turn.messages.length - 1 - analysisLastUserMsgIndex] : undefined;
+        // Get user message text for analysis (shared by all three operations).
+        // Read from pre-ephemeral analysisMessages so injected [How to talk here] /
+        // [Main conversation] / QuickChat boilerplate does not pollute routing or retrieval.
+        const analysisSource = turn.analysisMessages ?? turn.messages;
+        const analysisLastUserMsgIndex = [...analysisSource].reverse().findIndex(m => m.role === 'user');
+        const lastUserMessageForAnalysis = analysisLastUserMsgIndex >= 0 ? analysisSource[analysisSource.length - 1 - analysisLastUserMsgIndex] : undefined;
         // The typed text, as written (used for exact matches such as `[id:N]`).
         const rawUserTextForAnalysis = lastUserMessageForAnalysis ? this.extractTextFromUIMessage(lastUserMessageForAnalysis) : '';
         // The routing view: typed text plus excerpts of pasted/attached text,
@@ -29027,10 +29036,10 @@ ${memoryList}`;
         // Build context from up to 2 messages before the current user message (shared by tool and skill analysis)
         const contextMessagesForAnalysis: ContextMessage[] = [];
         if (userTextForAnalysis.trim()) {
-            const currentUserIndex = turn.messages.length - 1 - analysisLastUserMsgIndex;
+            const currentUserIndex = analysisSource.length - 1 - analysisLastUserMsgIndex;
             if (currentUserIndex >= 2) {
                 for (let i = currentUserIndex - 2; i < currentUserIndex; i++) {
-                    const msg = turn.messages[i];
+                    const msg = analysisSource[i];
                     if (msg.role === 'user' || msg.role === 'assistant') {
                         const text = this.extractTextFromUIMessage(msg);
                         if (text.trim()) {
@@ -29534,7 +29543,7 @@ ${memoryList}`;
         // The thread's earlier picks, this turn's analysis, the group-chat and
         // presentation skills, the project boundary and always-inject skills,
         // and the <available_skills> text (see turn-skills.ts).
-        const latestUserMessage = [...turn.messages].reverse().find(message => message.role === 'user');
+        const latestUserMessage = lastUserMessageForAnalysis ?? [...turn.messages].reverse().find(message => message.role === 'user');
         const turnSkillsRequest = {
             threadId,
             workspacePath: turn.workspacePath,
