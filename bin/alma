@@ -3711,10 +3711,33 @@ Environment:
                         if (msg) {
                             role = msg.role || role;
                             if (msg.parts && Array.isArray(msg.parts)) {
-                                content = msg.parts
-                                    .filter(p => p.type === 'text')
-                                    .map(p => p.text)
-                                    .join('\n');
+                                const texts = [];
+                                let completion = '';
+                                for (const p of msg.parts) {
+                                    if (p?.type === 'text' && typeof p.text === 'string') {
+                                        texts.push(p.text);
+                                    } else if (
+                                        p?.type === 'tool-AttemptCompletion' ||
+                                        ((p?.type === 'dynamic-tool' || (typeof p?.type === 'string' && p.type.startsWith('tool-'))) &&
+                                            typeof p.toolName === 'string' &&
+                                            (p.toolName === 'AttemptCompletion' ||
+                                                /[:.]AttemptCompletion$/.test(p.toolName) ||
+                                                p.toolName.toLowerCase() === 'attempt_completion'))
+                                    ) {
+                                        const res =
+                                            (typeof p.output?.result === 'string' && p.output.result.trim()) ||
+                                            (typeof p.input?.result === 'string' && p.input.result.trim()) ||
+                                            '';
+                                        if (res) completion = res;
+                                    }
+                                }
+                                const rawText = texts.join('\n');
+                                const trimmedText = rawText.trim();
+                                if (completion && !trimmedText.includes(completion)) {
+                                    content = trimmedText ? `${trimmedText}\n\n${completion}` : completion;
+                                } else {
+                                    content = rawText;
+                                }
                             } else if (msg.content) {
                                 content = typeof msg.content === 'string' ? msg.content : JSON.stringify(msg.content);
                             }

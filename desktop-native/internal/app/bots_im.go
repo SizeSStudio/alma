@@ -202,8 +202,17 @@ func botIMHerdrW(r *botIMRow, avail float32) float32 {
 	return min(botIMHerdrMinW, avail*botIMBodyPct(r)/100)
 }
 
-// botIMHasBubble: the message has something for a bubble — words, a file, a
-// voice capsule.
+// botIMCompletionText returns the user-facing result of an AttemptCompletion
+// tool part, matching n3aPlainText and Android/iOS Bot IM streams.
+func botIMCompletionText(pt *api.Part) string {
+	if (pt.Type == "dynamic-tool" || strings.HasPrefix(pt.Type, "tool-")) && msgIsCompletion(msgToolName(pt)) {
+		return n3aCompletionResult(pt)
+	}
+	return ""
+}
+
+// botIMHasBubble: the message has something for a bubble — words (including an
+// AttemptCompletion result), a file, a voice capsule.
 func botIMHasBubble(m *api.Message) bool {
 	if _, ok := m.Voice(); ok {
 		return true // a voice note, or a reply read aloud
@@ -215,6 +224,10 @@ func botIMHasBubble(m *api.Message) bool {
 			return true
 		case pt.Type == "file" && pt.URL != "":
 			return true
+		default:
+			if res := botIMCompletionText(pt); botIMShowsText(res) {
+				return true
+			}
 		}
 	}
 	return false
@@ -536,6 +549,28 @@ func (a *App) botIMBubble(c *ui.Context, p *theme.Palette, ts *threadState, r *b
 		if v, ok := r.msg.Voice(); ok {
 			ui.Row(c.Key("vc")).Children(func() { a.vcCapsule(c, p, r.msg, v, r.s.self) })
 		}
+		renderWords := func(partIdx int, raw string) {
+			// A reply's "\n\n" at its end drew two blank lines at the
+			// bubble's foot.
+			pieces := []string{raw}
+			if !r.s.self {
+				pieces = cvChristmasSplit(raw) // the stocking between each two
+			}
+			for j, piece := range pieces {
+				if j > 0 {
+					a.cvChristmasControl(c, r.msg.ID+"-"+strconv.Itoa(partIdx)+"-"+strconv.Itoa(j-1))
+				}
+				txt := strings.TrimSpace(piece)
+				switch {
+				case txt == "":
+				case !r.s.self && botIMMarkdownRe.MatchString(txt):
+					a.botIMMarkdownText(c, p, txt)
+				default:
+					a.botIMText(c, p, txt, fg, r.s.self)
+				}
+			}
+		}
+		var seenText strings.Builder
 		for i := range r.msg.Message.Parts {
 			pt := &r.msg.Message.Parts[i]
 			switch {
@@ -543,25 +578,9 @@ func (a *App) botIMBubble(c *ui.Context, p *theme.Palette, ts *threadState, r *b
 				if !botIMShowsText(pt.Text) || botIMMarkerComing(r.msg, pt) {
 					continue
 				}
-				// A reply's "\n\n" at its end drew two blank lines at the
-				// bubble's foot.
-				pieces := []string{pt.Text}
-				if !r.s.self {
-					pieces = cvChristmasSplit(pt.Text) // the stocking between each two
-				}
-				for j, piece := range pieces {
-					if j > 0 {
-						a.cvChristmasControl(c, r.msg.ID+"-"+strconv.Itoa(i)+"-"+strconv.Itoa(j-1))
-					}
-					txt := strings.TrimSpace(piece)
-					switch {
-					case txt == "":
-					case !r.s.self && botIMMarkdownRe.MatchString(txt):
-						a.botIMMarkdownText(c, p, txt)
-					default:
-						a.botIMText(c, p, txt, fg, r.s.self)
-					}
-				}
+				seenText.WriteString(pt.Text)
+				seenText.WriteByte('\n')
+				renderWords(i, pt.Text)
 			case pt.Type == "file":
 				if pt.URL == "" {
 					continue
@@ -572,6 +591,10 @@ func (a *App) botIMBubble(c *ui.Context, p *theme.Palette, ts *threadState, r *b
 					continue
 				}
 				a.botIMFile(c, p, pt, fg, r.s.self)
+			default:
+				if res := botIMCompletionText(pt); botIMShowsText(res) && !strings.Contains(seenText.String(), strings.TrimSpace(res)) {
+					renderWords(i, res)
+				}
 			}
 		}
 	})
@@ -622,7 +645,13 @@ func botIMBodyPct(r *botIMRow) float32 {
 	}
 	for i := range r.msg.Message.Parts {
 		pt := &r.msg.Message.Parts[i]
-		if pt.Type == "text" && botIMTableRe.MatchString(pt.Text) {
+		txt := ""
+		if pt.Type == "text" {
+			txt = pt.Text
+		} else {
+			txt = botIMCompletionText(pt)
+		}
+		if txt != "" && botIMTableRe.MatchString(txt) {
 			return 100
 		}
 	}
