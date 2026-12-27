@@ -454,6 +454,7 @@ func IsStuckSessionError(err error) bool {
 	}
 	msg := strings.ToLower(err.Error())
 	return strings.Contains(msg, "running prompt is being cancelled") ||
+		strings.Contains(msg, "running prompt is being canceled") ||
 		strings.Contains(msg, "executor has not processed the previous input yet")
 }
 
@@ -727,6 +728,15 @@ func (m *Manager) disposeSession(s *Session, immediate bool) {
 	}
 }
 
+// DisposeSession disposes s only if it is still the current live session for
+// its key, preventing a late cleanup from disturbing a replacement session.
+func (m *Manager) DisposeSession(s *Session) {
+	if s == nil {
+		return
+	}
+	m.dispose(s, false)
+}
+
 func (m *Manager) dispose(s *Session, immediate bool) {
 	m.mu.Lock()
 	if m.sessions[s.Key] != s {
@@ -919,6 +929,22 @@ func (m *Manager) CleanupForProvider(threadID, providerID string) {
 	key := SessionKey(threadID, providerID)
 	m.disposeAll(m.take(func(s *Session) bool { return s.Key == key }), false)
 	m.unpark(func(p parkedSession) bool { return p.threadID == threadID && p.providerID == providerID })
+}
+
+// ResetThread disposes all live ACP sessions and clears parked session IDs
+// associated with threadID (for example after an explicit user stop/reset) so
+// the next prompt starts a fresh agent process instead of reusing a cancelling
+// or wedged session.
+func (m *Manager) ResetThread(threadID string) int {
+	if threadID == "" {
+		return 0
+	}
+	ss := m.take(func(s *Session) bool {
+		return s.ThreadID == threadID || s.AlmaThreadID == threadID || s.Config.RequestThreadID == threadID
+	})
+	m.disposeAll(ss, false)
+	m.unpark(func(p parkedSession) bool { return p.threadID == threadID })
+	return len(ss)
 }
 
 // CleanupOtherProviders is cleanupOtherProvidersForThread.

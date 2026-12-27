@@ -191,6 +191,11 @@ func TestStuckSessionErrorDisposesAndRecoversOnNextTurn(t *testing.T) {
 			wantDispose: true,
 		},
 		{
+			name:        "canceling prompt rejected (US spelling)",
+			errText:     "Can't add this prompt to session sess-1: the running prompt is being canceled",
+			wantDispose: true,
+		},
+		{
 			name:        "stuck executor rejected",
 			errText:     "Failed to send user message: executor has not processed the previous input yet",
 			wantDispose: true,
@@ -229,5 +234,38 @@ func TestStuckSessionErrorDisposesAndRecoversOnNextTurn(t *testing.T) {
 				t.Fatalf("healthy session was unexpectedly replaced on %q", tc.errText)
 			}
 		})
+	}
+}
+
+func TestResetThreadDisposesCancelledSessionWithoutTouchingOtherThreads(t *testing.T) {
+	r := newRig(t)
+	r.m.d.CancelGrace = -1
+	botDM := r.session("botdm-1")
+	healthy := r.session("other-thread")
+
+	started, finish, done := make(chan struct{}), make(chan struct{}), make(chan struct{})
+	go func() {
+		defer close(done)
+		_, _ = r.m.Prompt(context.Background(), botDM, "sess-botdm", func() (any, error) {
+			close(started)
+			<-finish
+			return nil, nil
+		})
+	}()
+	<-started
+	defer func() { close(finish); <-done }()
+	botDM.Guard.Cancel()
+
+	if n := r.m.ResetThread("botdm-1"); n != 1 {
+		t.Fatalf("ResetThread(botdm-1) = %d, want 1", n)
+	}
+	if r.m.Has("botdm-1", "p") {
+		t.Fatal("cancelled session remained registered after ResetThread")
+	}
+	if next := r.session("botdm-1"); next == botDM {
+		t.Fatal("next turn reused the reset/cancelled session")
+	}
+	if after := r.session("other-thread"); after != healthy {
+		t.Fatal("ResetThread unexpectedly disposed a healthy session on another thread")
 	}
 }

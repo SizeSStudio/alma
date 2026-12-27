@@ -1228,9 +1228,28 @@ func (t *turn) promoteForegroundTasks() {
 
 func (t *turn) abort() {
 	t.mu.Lock()
+	already := t.aborted
+	done := t.streamDone
 	t.aborted = true
 	t.mu.Unlock()
 	t.cancel()
+	if !already && !done {
+		t.resetACPSession()
+	}
+}
+
+func (t *turn) resetACPSession() {
+	if t == nil || t.p == nil || t.p.ACP == nil || t.r == nil || t.r.ACP == nil {
+		return
+	}
+	acpHost := t.r.ACP()
+	if acpHost == nil {
+		return
+	}
+	if r, ok := acpHost.(acpSessionResetter); ok {
+		log.Printf("[ACP] Resetting session after aborted turn for thread %s, provider %s", t.p.ThreadID, t.p.ProviderID)
+		r.ResetSession(t.p.ThreadID, t.p.ProviderID)
+	}
 }
 
 func (t *turn) isAborted() bool {
@@ -2203,7 +2222,7 @@ func (t *turn) stream() (*nodebridge.TurnOutcome, *nodebridge.TurnError) {
 		} else {
 			t.waitStopGate()
 		}
-		if aborted && latest != nil && iterations > 0 {
+		if aborted && latest != nil && iterations > 0 && !(acpHost != nil && tr == nil && isStepStartOnlyParts(latest.Parts)) {
 			if body, err := json.Marshal(latest); err == nil {
 				t.r.fence()
 				if _, err := t.row(nodebridge.RowStopped, body, false); err != nil {

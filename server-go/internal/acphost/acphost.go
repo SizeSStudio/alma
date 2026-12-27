@@ -251,13 +251,24 @@ func (h *Host) Model(ctx context.Context, p *nodebridge.TurnPrepareResponse, too
 	if p.ACP == nil {
 		return nil, fmt.Errorf("ACP turn without a session config")
 	}
-	m, err := h.session(p.ThreadID, p.ProviderID, p.ACP.Config, p.ACP.Source)
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	s, m, err := h.sessionWithEntry(p.ThreadID, p.ProviderID, p.ACP.Config, p.ACP.Source)
 	if err != nil {
+		return nil, err
+	}
+	if err := ctx.Err(); err != nil {
+		h.mgr.DisposeSession(s)
 		return nil, err
 	}
 	h.mgr.SetSessionModel(p.ThreadID, p.ProviderID, p.ModelID)
 	m.ExpectSystemPrompt(p.SystemPrompt)
 	if _, err := m.InitSession(ctx, tools); err != nil {
+		if ctx.Err() != nil {
+			h.mgr.DisposeSession(s)
+			return nil, ctx.Err()
+		}
 		// An agent that could not start: the turn says so, it does not
 		// wait (Discord: tovelo).
 		if said := agentStartFailure(p.ACP.Config, err); said != nil {
@@ -364,6 +375,11 @@ func (h *Host) reportEffortLevels(ctx context.Context, providerID, modelID strin
 // setupSessionUpdateHandler: the thread's agent for the provider, the
 // thread's other agents stopped, its update hooks wired.
 func (h *Host) session(threadID, providerID string, c nodebridge.TurnACPConfig, source string) (*acp.Model, error) {
+	_, m, err := h.sessionWithEntry(threadID, providerID, c, source)
+	return m, err
+}
+
+func (h *Host) sessionWithEntry(threadID, providerID string, c nodebridge.TurnACPConfig, source string) (*acpsession.Session, *acp.Model, error) {
 	s, err := h.mgr.GetOrCreate(threadID, providerID, acpsession.SessionConfig{
 		Command: c.Command, Args: c.Args, Cwd: c.Cwd, RequestThreadID: c.RequestThreadID,
 		AuthMethodID: c.AuthMethodID, APIProviderEnv: c.APIProviderEnv, LinkedProviderID: c.LinkedProviderID,
@@ -371,7 +387,7 @@ func (h *Host) session(threadID, providerID string, c nodebridge.TurnACPConfig, 
 		SpawnCwd: c.SpawnCwd, StdinFirst: c.StdinFirst, AdditionalDirectories: c.AdditionalDirectories, Ephemeral: c.Ephemeral, CompactWindow: c.CompactWindow,
 	})
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	h.mgr.CleanupOtherProviders(threadID, providerID)
 	h.mu.Lock()
@@ -391,9 +407,9 @@ func (h *Host) session(threadID, providerID string, c nodebridge.TurnACPConfig, 
 		},
 	})
 	if m == nil {
-		return nil, fmt.Errorf("ACP session for %s has no model", s.Key)
+		return nil, nil, fmt.Errorf("ACP session for %s has no model", s.Key)
 	}
-	return m, nil
+	return s, m, nil
 }
 
 // StreamDeps are processACPFullStream's lookups for a turn.
@@ -452,6 +468,22 @@ func (h *Host) ResetSession(threadID, providerID string) {
 		return
 	}
 	h.mgr.CleanupForProvider(threadID, providerID)
+}
+
+// ResetThread disposes any live or parked ACP sessions associated with
+// threadID (and clears thread-scoped denial/compaction state) so a follow-up
+// turn after an idle/reset stop starts cleanly.
+func (h *Host) ResetThread(threadID string) int {
+	if h == nil || h.mgr == nil || threadID == "" {
+		return 0
+	}
+	h.ClearDenial(threadID)
+	h.EndCompaction(threadID)
+	n := h.mgr.ResetThread(threadID)
+	if n > 0 {
+		h.d.Log("[ACP] Reset %d session(s) for thread %s", n, threadID)
+	}
+	return n
 }
 
 // SetTimerReset is generationTimerResetRefs: a permission denial resets the
