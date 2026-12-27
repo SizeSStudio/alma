@@ -445,6 +445,18 @@ func (m *Manager) RecordLinkedProviderModels(linkedID, targetModelID string, pas
 	m.passthrough[linkedID] = append([]string{}, passthrough...)
 }
 
+// IsStuckSessionError reports whether an ACP prompt error indicates that the
+// agent's session/executor is stuck cancelling or blocked on a prior turn and
+// cannot accept further prompts until the agent process is recycled.
+func IsStuckSessionError(err error) bool {
+	if err == nil {
+		return false
+	}
+	msg := strings.ToLower(err.Error())
+	return strings.Contains(msg, "running prompt is being cancelled") ||
+		strings.Contains(msg, "executor has not processed the previous input yet")
+}
+
 // Prompt runs one prompt turn under the Stop guard (guardAcpModel).
 func (m *Manager) Prompt(ctx context.Context, s *Session, sessionID string, prompt func() (any, error)) (any, error) {
 	m.mu.Lock()
@@ -460,7 +472,12 @@ func (m *Manager) Prompt(ctx context.Context, s *Session, sessionID string, prom
 	s.mu.Lock()
 	s.turnThread, s.turnMessage = tid, mid
 	s.mu.Unlock()
-	return s.Guard.Prompt(ctx, sessionID, s.Agent.SessionCancel, prompt)
+	res, err := s.Guard.Prompt(ctx, sessionID, s.Agent.SessionCancel, prompt)
+	if err != nil && IsStuckSessionError(err) {
+		m.d.Log("[ACP] Session executor stuck/cancelling (%v) — disposing session (%s)", err, s.Key)
+		m.dispose(s, false)
+	}
+	return res, err
 }
 
 func (m *Manager) hooks(s *Session) TurnHooks {

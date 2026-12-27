@@ -2133,7 +2133,10 @@ func (t *turn) stream() (*nodebridge.TurnOutcome, *nodebridge.TurnError) {
 				firstEnded = firstEnded || ended
 				continue
 			}
-			if acpHost != nil && acpSteerCancelled.Load() && len(eff) == 0 {
+			// Defer inserting the initial ACP assistant row until actual
+			// content (text, reasoning, tool, or file) arrives so an
+			// immediate stream error does not leave an empty step-start row.
+			if acpHost != nil && isStepStartOnlyParts(eff) {
 				continue
 			}
 			ended = ended || firstEnded
@@ -2165,6 +2168,12 @@ func (t *turn) stream() (*nodebridge.TurnOutcome, *nodebridge.TurnError) {
 		if fired, e := wd.result(); fired {
 			t.promoteForegroundTasks()
 			iterCancel()
+			if acpHost != nil {
+				if r, ok := acpHost.(acpSessionResetter); ok {
+					log.Printf("[ACP] Resetting session after stream inactivity timeout for thread %s, provider %s", p.ThreadID, p.ProviderID)
+					r.ResetSession(p.ThreadID, p.ProviderID)
+				}
+			}
 			return nil, e
 		}
 		if loopErr != nil && !t.isAborted() {

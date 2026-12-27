@@ -444,6 +444,16 @@ func (h *Host) CancelForSteer(threadID string) bool {
 	return h.mgr.CancelForSteer(threadID)
 }
 
+// ResetSession disposes the ACP session (and clears any parked session ID) for
+// (threadID, providerID) so the next retry or follow-up turn starts a clean
+// agent process instead of reusing a timed-out or stuck executor.
+func (h *Host) ResetSession(threadID, providerID string) {
+	if h == nil || h.mgr == nil || threadID == "" || providerID == "" {
+		return
+	}
+	h.mgr.CleanupForProvider(threadID, providerID)
+}
+
 // SetTimerReset is generationTimerResetRefs: a permission denial resets the
 // turn's inactivity timer (nil unbinds).
 func (h *Host) SetTimerReset(threadID string, reset func()) {
