@@ -1218,6 +1218,8 @@ func TestRoomErrorClass(t *testing.T) {
 		"rate_limit_error: slow down": "rate",
 		"Invalid API key":             "operator",
 		"credit balance is too low":   "operator",
+		"turn timed out":              "timeout",
+		"timeout":                     "timeout",
 		"connection reset by peer":    "",
 	} {
 		if got := roomErrorClass(msg); got != want {

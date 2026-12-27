@@ -95,8 +95,9 @@ var (
 	roomLaneRetryCap = time.Minute
 	// roomRateLimitBackoff and roomOperatorFixBackoff are how long a bot
 	// sits out after a rate limit, or an error only the owner can fix.
-	roomRateLimitBackoff   = 60 * time.Second
-	roomOperatorFixBackoff = 15 * time.Minute
+	roomRateLimitBackoff     = 60 * time.Second
+	roomOperatorFixBackoff   = 15 * time.Minute
+	roomTimeoutNoticeBackoff = 15 * time.Minute
 	// roomHumanActiveWindow: a human who spoke this recently is watching,
 	// so a bot-only run gets the high loop cap (Cumora humanRecentlyActive).
 	roomHumanActiveWindow = 10 * time.Minute
@@ -170,9 +171,11 @@ var (
 )
 
 // roomErrorClass is "operator" (only the owner can fix it), "rate" (a rate
-// limit: back off quietly) or "" (transient).
+// limit: back off quietly), "timeout", or "" (transient).
 func roomErrorClass(msg string) string {
 	switch {
+	case strings.Contains(strings.ToLower(msg), "timed out"), strings.Contains(strings.ToLower(msg), "timeout"):
+		return "timeout"
 	case roomOperatorFixRE.MatchString(msg):
 		return "operator"
 	case roomRateLimitRE.MatchString(msg):
@@ -286,13 +289,14 @@ type roomRunner struct {
 	thinking   bool
 	// inCall: a model call of this bot's is running, or it has claimed
 	// the next one (roomAwaitCall).
-	inCall     bool
-	thinkingAt time.Time
-	cancel     context.CancelFunc
-	cooldown   time.Time
-	retry      *time.Timer
-	noticeAt   time.Time
-	budgetDay  string
+	inCall          bool
+	thinkingAt      time.Time
+	cancel          context.CancelFunc
+	cooldown        time.Time
+	retry           *time.Timer
+	noticeAt        time.Time
+	timeoutNoticeAt time.Time
+	budgetDay       string
 	// unsent counts the wakes in a row whose turn never got into the lane.
 	unsent int
 	// resumed: a restart cut this bot's turn off (ResumeMember); its next
@@ -1677,6 +1681,12 @@ func (o *Orchestrator) laneFailed(ctx context.Context, host RoomHost, r *roomRun
 			r.noticeAt = time.Now()
 			notice = true
 		}
+	case "timeout":
+		r.pending = false
+		if time.Since(r.timeoutNoticeAt) > roomTimeoutNoticeBackoff {
+			r.timeoutNoticeAt = time.Now()
+			notice = true
+		}
 	}
 	o.mu.Unlock()
 	switch class {
@@ -1702,6 +1712,13 @@ func (o *Orchestrator) laneFailed(ctx context.Context, host RoomHost, r *roomRun
 			host.PostRoomMessage(context.WithoutCancel(ctx), room.ThreadID,
 				fmt.Sprintf("%s can't reply: %s", bot.Name, firstLine(msg)),
 				nil, map[string]any{"type": "message", "status": "error", "title": bot.Name, "botId": bot.ID}, "room-system")
+		}
+	case "timeout":
+		stdlog.Printf("[Room] %s in %s: turn timed out: %s", bot.Slug, room.ThreadID, firstLine(msg))
+		if notice {
+			host.PostRoomMessage(context.WithoutCancel(ctx), room.ThreadID,
+				fmt.Sprintf("%s timed out after %s; no reply was posted.", bot.Name, roomLaneTurnTimeout.Round(time.Minute)),
+				nil, map[string]any{"type": "message", "status": "timeout", "title": bot.Name, "botId": bot.ID}, "room-system")
 		}
 	default:
 		stdlog.Printf("[Room] %s in %s: turn failed: %s", bot.Slug, room.ThreadID, firstLine(msg))

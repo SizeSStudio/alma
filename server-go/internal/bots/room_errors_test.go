@@ -2,6 +2,7 @@ package bots
 
 import (
 	"errors"
+	"strings"
 	"testing"
 )
 
@@ -75,5 +76,29 @@ func TestAddLeadIsAllOrNothing(t *testing.T) {
 	}
 	if n := g.count(t, `SELECT COUNT(*) FROM bot_room_members WHERE room_thread_id = ? AND role = 'lead'`, g.room.ThreadID); n != 0 {
 		t.Fatalf("%d leads, want 0", n)
+	}
+}
+
+func TestLaneFailedTimeoutPostsOneRoomNotice(t *testing.T) {
+	g := newGroupFixture(t)
+	bot, err := g.orch.Registry.GetBot(g.ctx, g.dev.ID)
+	if err != nil || bot == nil {
+		t.Fatalf("get bot: %v", err)
+	}
+	r := &roomRunner{room: g.room.ThreadID, botID: bot.ID, slug: bot.Slug}
+	out := laneOutcome{err: "timed out"}
+	g.orch.laneFailed(g.ctx, g.host, r, g.room, bot, out, 0)
+	g.orch.laneFailed(g.ctx, g.host, r, g.room, bot, out, 0)
+
+	g.host.mu.Lock()
+	defer g.host.mu.Unlock()
+	notices := 0
+	for _, post := range g.host.posted {
+		if post.source == "room-system" && strings.Contains(post.text, "timed out after 10m") {
+			notices++
+		}
+	}
+	if notices != 1 {
+		t.Fatalf("timeout notices = %d, want one", notices)
 	}
 }
