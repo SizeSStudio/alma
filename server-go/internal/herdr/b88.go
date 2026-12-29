@@ -1159,6 +1159,30 @@ func (s *Service) restartOnce(h *hubSession, pane string, restart func() (string
 	return run, true
 }
 
+// disconnectedFallback fills missing agent/session_id from a disconnected
+// pane's snapshot metadata so callers that only pass pane_id can still restart
+// an agent that exited back to the shell.
+func (s *Service) disconnectedFallback(pane, agent, session string) (string, string) {
+	if (agent != "" && session != "") || pane == "" || s.Runtime == nil || s.Runtime.Hub == nil {
+		return agent, session
+	}
+	p := s.Runtime.PaneSession(pane)
+	if p == nil {
+		return agent, session
+	}
+	disc := objOf(p.Val("disconnected"))
+	if disc == nil {
+		return agent, session
+	}
+	if agent == "" {
+		agent, _ = disc.Val("agent").(string)
+	}
+	if session == "" {
+		session, _ = disc.Val("session_id").(string)
+	}
+	return agent, session
+}
+
 // restartAgentRoute is POST /api/herdr/restart-agent; one restart per
 // pane, and asking again while it runs gets the same answer.
 func (s *Service) restartAgentRoute(w http.ResponseWriter, r *http.Request, body []byte, over bool) error {
@@ -1186,6 +1210,7 @@ func (s *Service) restartAgentRoute(w http.ResponseWriter, r *http.Request, body
 		rpcError(w, r, 400, "bad_request", "expected {pane_id, then_prompt?}")
 		return nil
 	}
+	fallbackAgent, fallbackSession = s.disconnectedFallback(pane, fallbackAgent, fallbackSession)
 	h := s.session(r)
 	run, _ := s.restartOnce(h, pane, func() (string, error) {
 		if s.Runtime != nil && s.Runtime.Sleep != nil {
@@ -1226,6 +1251,7 @@ func (s *Service) permissionModeRoute(w http.ResponseWriter, r *http.Request, bo
 	mode := ParsePermissionMode(rawMode)
 	fallbackAgent, _ := b.Val("agent").(string)
 	fallbackSession, _ := b.Val("session_id").(string)
+	fallbackAgent, fallbackSession = s.disconnectedFallback(pane, fallbackAgent, fallbackSession)
 	if fallbackSession == "" && s.Runtime != nil {
 		fallbackSession = s.Runtime.SessionInSnapshot(pane)
 	}
