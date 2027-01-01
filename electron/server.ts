@@ -10164,7 +10164,7 @@ Write it in the same language as the user's message (or the agent's reply if the
                 if (!toolModelResult.model) return null;
                 const parsed = parseModelString(toolModelResult.model);
                 if (!parsed) return null;
-                const aiModel = await getAIModelByProviderId(parsed.providerId, parsed.modelId);
+                const aiModel = await getAIModelByProviderId(parsed.providerId, parsed.modelId, { minimalReasoning: true });
                 if (!aiModel) return null;
                 const result = await generateText({ model: aiModel, system, prompt, abortSignal: AbortSignal.timeout(toolModelTimeoutMs(30000)) });
                 return result.text?.trim() || null;
@@ -10233,7 +10233,7 @@ Write it in the same language as the user's message (or the agent's reply if the
                     if (!toolModelResult.model) return null;
                     const parsed = parseModelString(toolModelResult.model);
                     if (!parsed) return null;
-                    const aiModel = await getAIModelByProviderId(parsed.providerId, parsed.modelId);
+                    const aiModel = await getAIModelByProviderId(parsed.providerId, parsed.modelId, { minimalReasoning: true });
                     if (!aiModel) return null;
                     // 60s: a reasoning tool model takes longer than 30s on a
                     // prefill's 30 materials, and timing out read as "no model".
@@ -45071,7 +45071,7 @@ ${result.logs}
                     if (!chosen) return null;
                     const parsed = parseModelString(chosen);
                     if (!parsed) return null;
-                    const aiModel = await getAIModelByProviderId(parsed.providerId, parsed.modelId);
+                    const aiModel = await getAIModelByProviderId(parsed.providerId, parsed.modelId, { minimalReasoning: true });
                     if (!aiModel) return null;
                     const result = await generateText({ model: aiModel, system, prompt, abortSignal: AbortSignal.timeout(toolModelTimeoutMs(30000)) });
                     return result.text?.trim() || null;
