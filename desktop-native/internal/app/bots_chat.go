@@ -290,7 +290,8 @@ func (a *App) sbBotsGroups(c *ui.Context, p *theme.Palette) {
 		open := a.sbBotsHeader(c, p, "bots", title, true)
 		a.sbBotsRows(c, "bots", open, func() {
 			a.sbBotsApplicants(c, p)
-			for _, bot := range bots {
+			a.sbBotsSome(c, p, "bots", len(bots), func(i int) bool { return a.sbBotStays(&bots[i]) }, func(i int) { // bots_short.go
+				bot := bots[i]
 				active := bot.DmThreadID != nil && *bot.DmThreadID != "" && a.current == *bot.DmThreadID
 				row := a.sbBotsRow(c, p, "sb-bot-"+bot.ID, bot.Name, active)
 				a.sbBotRowDrag(row, &bot, bots)
@@ -329,7 +330,7 @@ func (a *App) sbBotsGroups(c *ui.Context, p *theme.Palette) {
 					a.openBotDM(bot.ID)
 				}
 				a.sbBotTopicRows(c, p, &bot, topics)
-			}
+			})
 			if !a.botsOwn() {
 				a.sbBotsNewRow(c, p)
 			}
@@ -339,8 +340,9 @@ func (a *App) sbBotsGroups(c *ui.Context, p *theme.Palette) {
 		}
 		open = a.sbBotsHeader(c, p, "rooms", T("bots.sidebar.rooms", "Rooms"), false)
 		a.sbBotsRows(c, "rooms", open, func() {
-			for _, r := range a.bots.rooms {
-				room := r
+			rooms := a.bots.rooms
+			a.sbBotsSome(c, p, "rooms", len(rooms), func(i int) bool { return a.sbThreadStays(rooms[i].ThreadID) }, func(i int) {
+				room := rooms[i]
 				active := a.current == room.ThreadID
 				row := a.sbBotsRow(c, p, "sb-room-"+room.ThreadID, room.Title, active)
 				if row.Clicked() {
@@ -356,7 +358,7 @@ func (a *App) sbBotsGroups(c *ui.Context, p *theme.Palette) {
 						ui.Text(c, strconv.Itoa(n)).FontSize(mgTextSub).LineHeight(1.4).TextColor(p.MutedForeground).Shrink(0)
 					}
 				})
-			}
+			})
 		})
 	})
 }
