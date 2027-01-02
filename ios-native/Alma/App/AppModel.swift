@@ -859,7 +859,11 @@ final class AppModel {
         }
         // A filter naming a computer gone since lists them all.
         if members.isEmpty { return agentFleet(only: nil) }
-        return AgentFleet(members)
+        var fleet = AgentFleet(members)
+        // The rest of them, which the filter leaves out.
+        let rest = [agents] + peerPairings.compactMap { peerAgents[$0.id] }.filter { $0.available != false }
+        fleet.elsewhere = Set(rest.filter { m in !members.contains { $0.model === m } }.compactMap(\.core))
+        return fleet
     }
 
     /// Every computer whose agents the list can show, the one on screen

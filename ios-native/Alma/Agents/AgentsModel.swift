@@ -68,6 +68,10 @@ final class AgentsModel {
     /// Chats that moved into Herdr Core: old pane id → new one.
     var moves: [String: String] = [:]
     private(set) var snapshot = HerdrSnapshot.empty
+    /// The Herdr Core this computer runs, kept while it isn't answering. Apart
+    /// from `snapshot`, so the list of another computer, which leaves this
+    /// one's chats out by it, isn't drawn again by every change here.
+    private(set) var core: String?
     /// The socket is open and has said hello — or was, less than
     /// `dropGrace` ago and is redialling. The Mac's own relay link drops now
     /// and then, the relay closes the phone's sockets with it, and the whole
@@ -249,7 +253,10 @@ final class AgentsModel {
     init(backend: any Backend, cache: AgentCache? = nil) {
         self.backend = backend
         self.cache = cache
-        if let j = cache?.snapshot() { snapshot = HerdrSnapshot(j) }
+        if let j = cache?.snapshot() {
+            snapshot = HerdrSnapshot(j)
+            core = snapshot.core
+        }
         readDone = cache?.readDone() ?? []
         handled = cache?.handled() ?? []
         memoryObserver = NotificationCenter.default.addObserver(
@@ -668,6 +675,7 @@ final class AgentsModel {
                 pruneClosedChatModels(keeping: livePanes)
             }
             snapshot = snap
+            noteCore()
             cache?.save(snapshot: raw)
         }
         live = true
@@ -676,6 +684,10 @@ final class AgentsModel {
         clearSettledNotifications()
         followRestarts()
         syncActivity()
+    }
+
+    private func noteCore() {
+        if let id = snapshot.core, id != core { core = id }
     }
 
     private func syncActivity() {
@@ -3922,6 +3934,7 @@ extension AgentsModel {
     /// as if the Mac had just sent it.
     func devShow(_ raw: JSONValue, live: Bool = false) {
         snapshot = HerdrSnapshot(raw)
+        noteCore()
         if live {
             self.live = true
             connected = true
