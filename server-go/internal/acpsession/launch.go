@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"sync"
 
@@ -427,6 +428,25 @@ func (h Host) acpExtraPathDirs() []string {
 	}
 }
 
+// codexAppDirs is where OpenAI's Mac app keeps the Codex it comes with, for
+// a Mac whose only Codex that is (GitHub: alma-releases#1189). It goes last:
+// one the person installed comes first.
+func (h Host) codexAppDirs() []string {
+	if h.GOOS != "darwin" {
+		return nil
+	}
+	for _, apps := range []string{filepath.Join(h.Home, "Applications"), "/Applications"} {
+		for _, app := range []string{"ChatGPT.app", "Codex.app"} {
+			for _, sub := range []string{"codex-cli/bin", ""} {
+				if d := filepath.Join(apps, app, "Contents", "Resources", sub); fileExists(filepath.Join(d, "codex")) {
+					return []string{d}
+				}
+			}
+		}
+	}
+	return nil
+}
+
 // widened is cur, a PATH, with the folders added to Windows' PATH since Alma
 // started behind it.
 func (h Host) widened(cur string) string {
@@ -656,10 +676,15 @@ func (h Host) AugmentedAcpPath() (key, value string) {
 			add = append(add, d)
 		}
 	}
-	if len(add) == 0 {
-		return key, cur
+	if len(add) > 0 {
+		cur = strings.Join(add, h.delim()) + h.delim() + cur
 	}
-	return key, strings.Join(add, h.delim()) + h.delim() + cur
+	for _, d := range h.codexAppDirs() {
+		if !slices.Contains(parts, d) {
+			cur = strings.TrimSuffix(cur, h.delim()) + h.delim() + d
+		}
+	}
+	return key, cur
 }
 
 // BuildAcpEnv is buildAcpEnv: overrides merged over the process env for an
