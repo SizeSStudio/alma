@@ -64,6 +64,9 @@ struct AppSettings: Sendable, Equatable {
     /// When the computer says once a day what waits in the inbox, "HH:MM" by
     /// its clock; "" never (general.inboxReminder).
     var inboxReminder: String
+    /// Whether bots may apply for the positions the computer finds open
+    /// (general.botApplications, on unless set false; Personal/BotApplicants.swift).
+    var botApplications: Bool
     /// The model for titles, memory and the other background tasks, and the
     /// one agents' replies are translated with, as "providerId:modelId"; nil:
     /// none set (Settings/BackgroundModel.swift).
@@ -98,6 +101,7 @@ struct AppSettings: Sendable, Equatable {
         sideChatCanRun = json?["chat"]?["sideChatCanRun"]?.bool ?? false
         unreadOpensInbox = json?["general"]?["unreadOpens"]?.string == "inbox"
         inboxReminder = json?["general"]?["inboxReminder"]?.string ?? ""
+        botApplications = json?["general"]?["botApplications"]?.bool ?? true
         toolModel = json?[BackgroundModel.tool.group]?["model"]?.string.flatMap { $0.isEmpty ? nil : $0 }
         translationModel = json?[BackgroundModel.translation.group]?["model"]?.string.flatMap { $0.isEmpty ? nil : $0 }
     }

@@ -17,6 +17,12 @@ final class BotsModel {
     @ObservationIgnored private var ordering: [String]?
     private(set) var templates: [BotTemplate] = []
     private(set) var proposals: [BotProposal] = []
+    /// Alma's look at what the projects need; nil from a computer whose Alma
+    /// predates it.
+    private(set) var recruiting: BotRecruiting?
+    /// When an applicant was last answered here: a list read before it still
+    /// has them waiting.
+    @ObservationIgnored private var answeredAt = Date.distantPast
     private(set) var rooms: [BotRoom] = []
     private(set) var groupTargets: [GroupTarget] = []
     private(set) var groupMemberships: [BotGroupMembership] = []
@@ -63,8 +69,12 @@ final class BotsModel {
     /// Bots with no Mac behind them (ALMA_DEV_SCREEN=bots); a delete
     /// drops the row here instead of asking the server.
     private(set) var devSeeded = false
-    func devSeed(_ bots: [BotProfile], rooms: [BotRoom] = [], arranged: Bool? = nil) {
+    func devSeed(_ bots: [BotProfile], rooms: [BotRoom] = [], arranged: Bool? = nil,
+                 templates: [BotTemplate] = [], proposals: [BotProposal] = [], recruiting: BotRecruiting? = nil) {
         self.bots = bots
+        self.templates = templates
+        self.proposals = proposals
+        self.recruiting = recruiting
         self.arranged = arranged
         self.rooms = rooms
         devSeeded = true
@@ -72,6 +82,46 @@ final class BotsModel {
     }
     func devDelete(_ id: String) { bots.removeAll { $0.id == id } }
     #endif
+
+    /// The applicant was answered: it leaves at once. Returns the list as it
+    /// was, for `putBack`.
+    func dropProposal(_ id: String) -> [BotProposal] {
+        let before = proposals
+        proposals.removeAll { $0.id == id }
+        answeredAt = Date()
+        return before
+    }
+
+    /// The answer never reached the computer: the applicant is where it was.
+    func putBack(_ id: String, from before: [BotProposal]) {
+        guard !proposals.contains(where: { $0.id == id }), let i = before.firstIndex(where: { $0.id == id }) else { return }
+        proposals.insert(before[i], at: min(i, proposals.count))
+        answeredAt = Date()
+    }
+
+    /// A bot the computer just answered with, made or changed: in the list at
+    /// once, before the next read brings it.
+    func put(_ bot: BotProfile) {
+        if let i = bots.firstIndex(where: { $0.id == bot.id }) {
+            if bots[i] != bot { bots[i] = bot }
+        } else {
+            bots.append(bot)
+        }
+    }
+
+    /// The look asked for has begun, before the computer's list says so.
+    func noteLook(_ status: BotRecruiting?) {
+        guard let status else { return }
+        recruiting = status
+        answeredAt = Date()
+    }
+
+    /// The switch, here at once.
+    func noteRecruiting(enabled: Bool) {
+        guard recruiting != nil else { return }
+        recruiting?.enabled = enabled
+        answeredAt = Date()
+    }
 
     func room(for threadId: String) -> BotRoom? {
         rooms.first { $0.threadId == threadId }
@@ -252,7 +302,7 @@ final class BotsModel {
                 bots = ordering.map { BotsSidebar.inOrder(overview.bots, $0) } ?? overview.bots
                 if ordering == nil, arranged != overview.arranged { arranged = overview.arranged }
                 templates = overview.templates
-                proposals = overview.proposals
+                if started >= answeredAt { (proposals, recruiting) = (overview.proposals, overview.recruiting) }
             }
             let fetchedRooms: (rooms: [BotRoom], raw: JSONValue)?
             do { fetchedRooms = try await roomsReq } catch { fetchedRooms = nil; failure = error; listFailure = error }
@@ -381,6 +431,8 @@ final class BotsModel {
         ordering = nil
         templates = []
         proposals = []
+        recruiting = nil
+        answeredAt = .distantPast
         rooms = []
         groupTargets = []
         groupMemberships = []

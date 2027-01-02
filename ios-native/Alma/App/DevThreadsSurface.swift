@@ -88,7 +88,7 @@ struct DevThreadsSurface: View {
                 ]]])
             }
             // ALMA_DEV_THREADS_BOTS=1: Alma and two bots of the user's, in a
-            // room, over the chats; =4: two bots more.
+            // room, over the chats; =4: two bots more; =apply: two that apply.
             if ProcessInfo.processInfo.environment["ALMA_DEV_THREADS_BOTS"] != nil {
                 var seed: [JSONValue] = [
                     ["id": "alma", "slug": "alma", "name": "Alma", "isDefault": true, "enabled": true],
@@ -104,7 +104,9 @@ struct DevThreadsSurface: View {
                     ["botId": "designer", "slug": "designer", "name": "Designer", "color": "#8b5cf6"],
                     ["botId": "pm", "slug": "pm", "name": "Product Manager", "color": "#f59e0b"],
                 ]]
-                app.bots.devSeed(seed.compactMap(BotProfile.init), rooms: [room].compactMap(BotRoom.init), arranged: false)
+                app.bots.devSeed(seed.compactMap(BotProfile.init), rooms: [room].compactMap(BotRoom.init), arranged: false,
+                                 proposals: ProcessInfo.processInfo.environment["ALMA_DEV_THREADS_BOTS"] == "apply" ? DevBotsSurface.applicants.compactMap(BotProposal.init) : [],
+                                 recruiting: BotRecruiting(DevBotsSurface.recruiting))
             }
             // ALMA_DEV_THREADS_HERDR=1: the Mac runs herdr (the bar's Agents button).
             if ProcessInfo.processInfo.environment["ALMA_DEV_THREADS_HERDR"] == "1" {

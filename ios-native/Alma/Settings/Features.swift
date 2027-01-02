@@ -73,6 +73,11 @@ extension AlmaAPI {
         return AppSettings(r.json)
     }
 
+    func setBotApplications(_ on: Bool) async throws -> AppSettings {
+        let r = try check(await backend.put("/api/settings", json: .object(["general": .object(["botApplications": .bool(on)])])))
+        return AppSettings(r.json)
+    }
+
     func setInboxReminder(_ at: String) async throws -> AppSettings {
         let r = try check(await backend.put("/api/settings", json: .object(["general": .object(["inboxReminder": .string(at)])])))
         return AppSettings(r.json)

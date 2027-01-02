@@ -351,6 +351,8 @@ struct ThreadsView: View {
     @State private var openLinesMemo = ObservedMemo<LinesKey, ListLines>()
     @State private var sectionsVersion = Counter()
     @State private var creatingBot = false
+    /// The bot that asks for a job, on show.
+    @State private var applicant: BotProposal?
     @Namespace private var spaceMark
     /// Collapsed project ids, kept per phone (it is a reading preference,
     /// not something to sync with the Mac's sidebar).
@@ -2123,7 +2125,10 @@ struct ThreadsView: View {
         .apartSheet(isPresented: $reordering, size: .half) { ProjectOrderView() }
         .apartSheet(isPresented: $managingBots) { BotsDirectorySheet() }
         .apartSheet(isPresented: $orderingBots, size: .half) { BotsOrderView() }
-        .apartSheet(isPresented: $creatingBot) { CreateBotSheet() }
+        .apartSheet(isPresented: $creatingBot) { CreateBotSheet(onCreated: openBotChat) }
+        .apartSheet(item: $applicant) { p in
+            BotApplicantSheet(proposal: p, onHired: openFromCard, onRefused: show)
+        }
         .alert(botsError ?? "", isPresented: Binding(get: { botsError != nil }, set: { if !$0 { botsError = nil } })) {
             Button("OK", role: .cancel) {}
         }
@@ -2479,6 +2484,7 @@ struct ThreadsView: View {
         let items = BotsSidebar.faces(bots: bots, rooms: rooms, arranged: app.bots.arranged == true, spoke: listSections.spoke)
         return FaceStrip {
             if personalOnTop { almaFace }
+            if botsShown { ForEach(app.bots.pendingProposals) { applicantFace($0) } }
             ForEach(items) { item in
                 switch item {
                 case let .bot(bot): botFace(bot)
@@ -2486,7 +2492,7 @@ struct ThreadsView: View {
                 }
             }
             if botsShown, app.status.isOnline {
-                FaceAdd(proposals: app.bots.pendingProposals.count) {
+                FaceAdd {
                     Button { creatingBot = true } label: { Label("New Bot", systemImage: "face.smiling") }
                     Button { newRoom = NewRoomRequest(botId: nil) } label: { Label("New Room", systemImage: "number") }
                     Divider()
@@ -2561,6 +2567,22 @@ struct ThreadsView: View {
         }
         // Alma's past conversations, for her menu.
         .task(id: bot.isDefault && app.status.isOnline ? dm : nil) { if bot.isDefault { await loadPersonalPast() } }
+    }
+
+    /// A bot that asks for a job, in line with the ones at work: under its face
+    /// what it applies as, a tap away from its answer.
+    private func applicantFace(_ p: BotProposal) -> some View {
+        FaceButton(name: p.position, mark: .applying, action: { applicant = p }) {
+            BotAvatarCircle(avatar: p.avatar, fallback: p.slug, colorHex: p.color, size: ChatHome.face)
+        } menu: {
+            Button { applicant = p } label: { Label("View", systemImage: "person.text.rectangle") }
+            Button {
+                Haptics.selection()
+                app.bots.refuse(p, api: app.api, said: show)
+            } label: { Label("Not needed", systemImage: "xmark") }
+        }
+        .accessibilityLabel(Text(verbatim: "\(p.name), \(p.applyingAs)"))
+        .accessibilityIdentifier("applicant-\(p.slug)")
     }
 
     private func roomFace(_ room: BotRoom) -> some View {

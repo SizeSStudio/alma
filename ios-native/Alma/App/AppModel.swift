@@ -1963,6 +1963,14 @@ final class AppModel {
         saveInboxSetting { try await $0.setInboxReminder(at) }
     }
 
+    /// Whether bots may apply for open positions (Personal/BotApplicants.swift).
+    func setBotApplications(_ on: Bool) {
+        settings.botApplications = on
+        settingsFresh = true
+        bots.noteRecruiting(enabled: on)
+        saveInboxSetting { try await $0.setBotApplications(on) }
+    }
+
     /// Sent one after another; only the last one's answer is taken, what was
     /// picked since would jump back.
     private func saveInboxSetting(_ send: @escaping @MainActor (AlmaAPI) async throws -> AppSettings) {
