@@ -6356,6 +6356,16 @@
         }
     },
     "herdr": {
+        "term": {
+            "new": "新终端",
+            "splitRight": "向右拆分",
+            "splitDown": "向下拆分",
+            "close": "关闭终端…",
+            "closeDescription": "这个终端里运行的程序会停止，同一标签页里的其他内容不受影响。",
+            "closeAction": "关闭终端",
+            "splitFailed": "无法打开终端：{{error}}",
+            "update": "那台电脑上的 Alma 需要更新后才能拆分终端。"
+        },
         "kids": {
             "finished": "{{count}} 个已完成"
         },

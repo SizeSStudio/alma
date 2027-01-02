@@ -6328,6 +6328,16 @@
     }
   },
   "herdr": {
+    "term": {
+      "new": "Yeni terminal",
+      "splitRight": "Sağa böl",
+      "splitDown": "Aşağı böl",
+      "close": "Terminali kapat…",
+      "closeDescription": "Bu terminalde çalışan program durur. Sekmedeki diğer her şey açık kalır.",
+      "closeAction": "Terminali kapat",
+      "splitFailed": "Terminal açılamadı: {{error}}",
+      "update": "Terminalleri bölmek için o bilgisayardaki Alma'yı güncelleyin."
+    },
     "kids": {
       "finished": "{{count}} bitti"
     },

@@ -6333,6 +6333,16 @@
         }
     },
     "herdr": {
+        "term": {
+            "new": "新しいターミナル",
+            "splitRight": "右に分割",
+            "splitDown": "下に分割",
+            "close": "ターミナルを閉じる…",
+            "closeDescription": "このターミナルで実行中のプログラムは停止します。同じタブのほかのものは開いたままです。",
+            "closeAction": "ターミナルを閉じる",
+            "splitFailed": "ターミナルを開けませんでした：{{error}}",
+            "update": "ターミナルを分割するには、そのコンピューターの Alma を更新してください。"
+        },
         "kids": {
             "finished": "完了 {{count}} 件"
         },

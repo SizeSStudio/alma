@@ -6327,6 +6327,16 @@
         }
     },
     "herdr": {
+        "term": {
+            "new": "Terminal mới",
+            "splitRight": "Chia sang phải",
+            "splitDown": "Chia xuống dưới",
+            "close": "Đóng terminal…",
+            "closeDescription": "Chương trình đang chạy trong terminal này sẽ dừng. Mọi thứ khác trong thẻ vẫn mở.",
+            "closeAction": "Đóng terminal",
+            "splitFailed": "Không thể mở terminal: {{error}}",
+            "update": "Hãy cập nhật Alma trên máy đó để chia terminal."
+        },
         "kids": {
             "finished": "{{count}} đã xong"
         },

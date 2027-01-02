@@ -354,6 +354,12 @@
 "New Tab" = "새 탭";
 "New Tab in %@" = "%@에 새 탭 열기";
 "New Terminal" = "새 터미널";
+"Split Right" = "오른쪽으로 분할";
+"Split Down" = "아래로 분할";
+"Close Terminal" = "터미널 닫기";
+"What runs in this terminal stops. Everything else in its tab stays open." = "이 터미널에서 실행 중인 프로그램이 중지됩니다. 같은 탭의 다른 항목은 그대로 유지됩니다.";
+"Couldn't open a terminal" = "터미널을 열 수 없습니다";
+"Couldn't close the terminal" = "터미널을 닫을 수 없습니다";
 "New Workspace" = "새 워크스페이스";
 "Next" = "다음";
 "Next question" = "다음 질문";

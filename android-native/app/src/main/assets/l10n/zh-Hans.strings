@@ -353,6 +353,12 @@
 "New Tab" = "新标签页";
 "New Tab in %@" = "在 %@ 中新建标签页";
 "New Terminal" = "新建终端";
+"Split Right" = "向右拆分";
+"Split Down" = "向下拆分";
+"Close Terminal" = "关闭终端";
+"What runs in this terminal stops. Everything else in its tab stays open." = "这个终端里运行的程序会停止，同一标签页里的其他内容不受影响。";
+"Couldn't open a terminal" = "无法打开终端";
+"Couldn't close the terminal" = "无法关闭终端";
 "New Workspace" = "新建工作区";
 "Next" = "下次";
 "Next question" = "下一题";

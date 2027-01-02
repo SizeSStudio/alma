@@ -6348,6 +6348,16 @@
         }
     },
     "herdr": {
+        "term": {
+            "new": "新終端",
+            "splitRight": "向右分割",
+            "splitDown": "向下分割",
+            "close": "關閉終端…",
+            "closeDescription": "這個終端裡執行的程式會停止，同一分頁裡的其他內容不受影響。",
+            "closeAction": "關閉終端",
+            "splitFailed": "無法開啟終端：{{error}}",
+            "update": "那台電腦上的 Alma 需要更新後才能分割終端。"
+        },
         "kids": {
             "finished": "{{count}} 個已完成"
         },

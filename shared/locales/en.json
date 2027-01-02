@@ -6370,6 +6370,16 @@
         }
     },
     "herdr": {
+        "term": {
+            "new": "New terminal",
+            "splitRight": "Split right",
+            "splitDown": "Split down",
+            "close": "Close terminal…",
+            "closeDescription": "What runs in this terminal stops. Everything else in its tab stays open.",
+            "closeAction": "Close terminal",
+            "splitFailed": "Couldn't open a terminal: {{error}}",
+            "update": "Update Alma on that computer to split terminals."
+        },
         "kids": {
             "finished": "{{count}} finished"
         },
