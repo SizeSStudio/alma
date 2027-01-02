@@ -246,7 +246,14 @@
         "sendFailed": "Couldn't send message",
         "errorDetails": {
             "show": "Details ▸",
-            "hide": "Hide details ▾"
+            "hide": "Hide details ▾",
+            "rateLimit": "Rate limit reached — try again in a moment.",
+            "overloaded": "The model provider is temporarily overloaded.",
+            "badKey": "Authentication failed — check your API key.",
+            "tooLong": "Conversation exceeded the model's context limit.",
+            "timedOut": "The request timed out before the server answered.",
+            "refused": "Could not reach the server (connection refused).",
+            "unavailable": "The upstream provider is temporarily unavailable."
         },
         "notConnectedYet": "Not connected to the Alma server yet",
         "startedInBackground": "Started in the background",

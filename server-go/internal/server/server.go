@@ -1276,6 +1276,7 @@ func New(cfg Config) *Server {
 			tr.FixStuck = ths.FixStuckToolStates                   // G25
 			tr.DiscardFailed = ths.DiscardFailedAssistant          // G25
 			tr.RollbackReplacement = ths.RollbackFailedReplacement // G26
+			tr.MessageMetadata = ths.UpdateMessageMetadataWith     // turnerror.go
 			if turnprep.Enabled() {                                // G7c
 				tr.Prepare = func(p *nodebridge.TurnPrepareResponse) {
 					q := s.prepReqs.Take(p.GoPrepare.ID)

@@ -244,7 +244,14 @@
         "sendFailed": "Không thể gửi tin nhắn",
         "errorDetails": {
             "show": "Chi tiết ▸",
-            "hide": "Ẩn chi tiết ▾"
+            "hide": "Ẩn chi tiết ▾",
+            "rateLimit": "Quá nhiều yêu cầu. Hãy thử lại sau giây lát.",
+            "overloaded": "Nhà cung cấp mô hình tạm thời quá tải.",
+            "badKey": "Xác thực thất bại. Hãy kiểm tra khóa API.",
+            "tooLong": "Cuộc trò chuyện vượt quá giới hạn ngữ cảnh của mô hình.",
+            "timedOut": "Yêu cầu hết thời gian trước khi máy chủ trả lời.",
+            "refused": "Không thể kết nối tới máy chủ (kết nối bị từ chối).",
+            "unavailable": "Nhà cung cấp mô hình tạm thời không khả dụng."
         },
         "notConnectedYet": "Chưa kết nối với máy chủ Alma",
         "startedInBackground": "Đã bắt đầu chạy nền",

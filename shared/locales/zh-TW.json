@@ -244,7 +244,14 @@
         "sendFailed": "傳送訊息失敗",
         "errorDetails": {
             "show": "詳情 ▸",
-            "hide": "收起詳情 ▾"
+            "hide": "收起詳情 ▾",
+            "rateLimit": "請求太頻繁，已被限流，請稍後再試。",
+            "overloaded": "模型服務商暫時過載。",
+            "badKey": "身分驗證失敗，請檢查 API 金鑰。",
+            "tooLong": "對話太長，超出了模型的上下文上限。",
+            "timedOut": "請求逾時，伺服器沒有回應。",
+            "refused": "無法連上伺服器（連線被拒絕）。",
+            "unavailable": "模型服務商暫時無法使用。"
         },
         "notConnectedYet": "還沒連上 Alma 服務",
         "startedInBackground": "已在背景開始",

@@ -244,7 +244,14 @@
     "sendFailed": "Mesaj gönderilemiyor",
     "errorDetails": {
       "show": "Detaylar ▸",
-      "hide": "Detayları Gizle ▾"
+      "hide": "Detayları Gizle ▾",
+      "rateLimit": "Çok fazla istek gönderildi. Biraz sonra yeniden deneyin.",
+      "overloaded": "Model sağlayıcısı geçici olarak aşırı yüklü.",
+      "badKey": "Kimlik doğrulanamadı. API anahtarınızı kontrol edin.",
+      "tooLong": "Sohbet, modelin bağlam sınırını aştı.",
+      "timedOut": "Sunucu yanıt vermeden istek zaman aşımına uğradı.",
+      "refused": "Sunucuya ulaşılamadı (bağlantı reddedildi).",
+      "unavailable": "Model sağlayıcısı geçici olarak kullanılamıyor."
     },
     "notConnectedYet": "Henüz Alma sunucusuna bağlı değil",
     "startedInBackground": "Arka planda başlatıldı",
