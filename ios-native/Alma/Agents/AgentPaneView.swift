@@ -4965,11 +4965,12 @@ struct AgentComposer: View, Equatable {
     /// A list over the field is open: "/" commands or mentions.
     private var listShown: Bool { slashQuery != nil || mentionQuery != nil }
 
-    /// An empty composer offers the microphone where Send would be.
+    /// An empty composer offers the microphone where Send would be, unless
+    /// voice input is hidden (Features to Show; GitHub: #1813).
     private var showsMic: Bool {
         // A held mic stays under the finger, or the touch is lost.
         if micHeld { return true }
-        return dictation.state == .idle && !sending && attachments.isEmpty
+        return app?.settings.shows(.voiceInput) != false && dictation.state == .idle && !sending && attachments.isEmpty
             && text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
