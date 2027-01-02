@@ -6877,6 +6877,8 @@
             "cancelResume": "取消自動繼續",
             "resumeScheduled": "已排程在 {{time}} 自動繼續",
             "dismiss": "手動處理",
+            "folderGone": "資料夾 {{name}} 已經不在了",
+            "folderOther": "換個資料夾",
             "disconnectedTitle": "{{name}} 已中斷連線，需恢復",
             "resume": "恢復 {{name}}",
             "resumeAndSend": "恢復並傳送",

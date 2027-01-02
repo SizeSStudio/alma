@@ -6944,6 +6944,8 @@
             "cancelResume": "取消自动继续",
             "resumeScheduled": "已排程在 {{time}} 自动继续",
             "dismiss": "手动处理",
+            "folderGone": "文件夹 {{name}} 已经不在了",
+            "folderOther": "换个文件夹",
             "disconnectedTitle": "{{name}} 已断开，需恢复",
             "resume": "恢复 {{name}}",
             "resumeAndSend": "恢复并发送",

@@ -6957,6 +6957,8 @@
             "cancelResume": "자동 재개 안 함",
             "resumeScheduled": "{{time}}에 재개해요",
             "dismiss": "직접 처리",
+            "folderGone": "{{name}} 폴더가 없어졌습니다",
+            "folderOther": "다른 폴더 선택",
             "disconnectedTitle": "{{name}} 연결 끊김",
             "resume": "{{name}} 재개",
             "resumeAndSend": "재개하고 보내기",

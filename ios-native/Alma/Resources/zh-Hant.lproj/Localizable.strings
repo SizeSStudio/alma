@@ -516,6 +516,7 @@
 "Restarted · %@" = "已重啟 · %@";
 "Restore Computer Order" = "恢復電腦上的順序";
 "Arrange Accounts" = "排列帳號";
+"The folder %@ is gone" = "資料夾 %@ 已經不在了";
 "Arrange Bots" = "排列機器人";
 "Restore Default Order" = "恢復預設順序";
 "Result" = "結果";

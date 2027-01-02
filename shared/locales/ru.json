@@ -6991,6 +6991,8 @@
             "cancelResume": "Отменить автопродолжение",
             "resumeScheduled": "Продолжит в {{time}}",
             "dismiss": "Обработать вручную",
+            "folderGone": "Папки {{name}} больше нет",
+            "folderOther": "Выбрать другую",
             "disconnectedTitle": "{{name}} отключён",
             "resume": "Возобновить {{name}}",
             "resumeAndSend": "Возобновить и отправить",

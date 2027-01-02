@@ -6959,6 +6959,8 @@
             "cancelResume": "Don't auto-resume",
             "resumeScheduled": "Will resume at {{time}}",
             "dismiss": "Handle manually",
+            "folderGone": "The folder {{name}} is gone",
+            "folderOther": "Choose Another",
             "disconnectedTitle": "{{name}} disconnected",
             "resume": "Resume {{name}}",
             "resumeAndSend": "Resume & Send",

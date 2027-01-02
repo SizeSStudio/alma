@@ -6921,6 +6921,8 @@
             "cancelResume": "自動再開をキャンセル",
             "resumeScheduled": "{{time}} に自動再開を予約しました",
             "dismiss": "手動で対応",
+            "folderGone": "フォルダ {{name}} はなくなりました",
+            "folderOther": "別のフォルダを選ぶ",
             "disconnectedTitle": "{{name}} が切断されました",
             "resume": "{{name}} を再開",
             "resumeAndSend": "再開して送信",

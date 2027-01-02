@@ -6884,6 +6884,8 @@
             "cancelResume": "Không tự động tiếp tục",
             "resumeScheduled": "Sẽ tiếp tục lúc {{time}}",
             "dismiss": "Xử lý thủ công",
+            "folderGone": "Thư mục {{name}} không còn nữa",
+            "folderOther": "Chọn thư mục khác",
             "disconnectedTitle": "{{name}} đã ngắt kết nối",
             "resume": "Tiếp tục {{name}}",
             "resumeAndSend": "Tiếp tục & Gửi",

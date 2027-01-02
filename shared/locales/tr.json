@@ -6915,6 +6915,8 @@
       "cancelResume": "Otomatik devam etme",
       "resumeScheduled": "{{time}}'de devam edecek",
       "dismiss": "Elle yönet",
+      "folderGone": "{{name}} klasörü artık yok",
+      "folderOther": "Başka Klasör Seç",
       "disconnectedTitle": "{{name}} bağlantısı kesildi",
       "resume": "{{name}}'yi devam ettir",
       "resumeAndSend": "Devam Et & Gönder",

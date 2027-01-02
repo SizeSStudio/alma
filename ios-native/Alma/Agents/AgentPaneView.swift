@@ -1390,6 +1390,8 @@ private struct AgentChatView: View {
     @State private var askedReplies = AskedTurn()
     /// An error agy printed only in its terminal, after the last message sent.
     @State private var failure: ScreenFailure?
+    /// The missing folder whose line was closed (AgentFolderGone.swift).
+    @State private var folderGoneClosed: String?
     /// The prompt a Stop gave back, on its way to the message field.
     /// The goal and loop sheet (AgentGoal.swift), and a command it sends.
     @State private var goalSheet: GoalSheetRequest?
@@ -1897,6 +1899,13 @@ private struct AgentChatView: View {
                             .animation(.timingCurve(0.23, 1, 0.32, 1, duration: 0.24), value: hintDue && !bubblesOpened && !keyboardCrowds && GamesHint.shows(off: gamesHintOff, snoozedUntil: gamesHintSnoozedUntil))
                         }
                         .transition(.floatUp)
+                    } else if !asking, pane.agentStatus != .blocked, let path = pane.folderGone, FolderGoneStrip.shows(pane, closed: folderGoneClosed) {
+                        FolderGoneStrip(path: path, archive: agents.archivedCount != nil && HerdrArchivedChat.canArchive(pane.agent)
+                            ? { try await agents.archiveChat(pane) } : nil) {
+                            withAnimation(Motion.settle) { folderGoneClosed = path }
+                        }
+                        .padding(.horizontal, Theme.Spacing.gutter)
+                        .transition(.floatUp)
                     }
                     // What the computer will type in, and when (AgentScheduledSend.swift).
                     if let send = pane.scheduledSend {
@@ -1932,6 +1941,7 @@ private struct AgentChatView: View {
                 .animation(Lead.enter, value: lead.showsStrip)
                 .animation(Lead.enter, value: legion.shows)
                 .animation(Lead.enter, value: pane.scheduledSend)
+                .animation(Motion.settle, value: pane.folderGone)
                 .onChange(of: subagents.isEmpty) { _, empty in if empty { subagentsShown = false } }
                 // Reading back takes the room again; the pill stays.
                 .onChange(of: following) { _, now in

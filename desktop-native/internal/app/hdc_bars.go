@@ -160,6 +160,8 @@ func (a *App) hdcBarArea(c *ui.Context, p *theme.Palette, s *hdcState, ps *hdcPa
 				a.hdcUsageLimitBar(c.Key("usage-limit"), p, s, ps)
 			case shown == "snoozed":
 				a.hdcSnoozedBar(c.Key("snoozed"), p, s, ps)
+			case shown == "folder_gone":
+				a.hdcFolderGoneBar(c.Key("folder-gone"), p, ps)
 			case shown == "prompt":
 				a.hdcPromptBanner(c.Key("prompt"), p, ps, func() { ps.focusComposer = true })
 			case shown == "working":
