@@ -26,9 +26,9 @@
 import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, realpathSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { resolveSpawnableCommand, type SpawnableCommand } from './windows-spawn-utils';
+import { resolveSpawnableCommand, windowsNodeDirs, type SpawnableCommand } from './windows-spawn-utils';
 
-function commandCandidatesOnPath(command: string, pathValue: string = process.env.PATH || ''): string[] {
+function commandCandidatesOnPath(command: string, pathValue: string = [process.env.PATH || '', ...windowsNodeDirs()].join(path.delimiter)): string[] {
     const hasExtension = /\.[a-z0-9]+$/i.test(command);
     const extensions = process.platform === 'win32' && !hasExtension ? (process.env.PATHEXT || '.EXE;.CMD;.BAT;.COM').split(';') : [''];
     const candidates: string[] = [];
@@ -618,7 +618,9 @@ export function augmentedAcpPath(): { key: string; value: string } {
     const currentPath = process.env[key] || '';
     const parts = currentPath.split(path.delimiter);
     const toAdd = acpExtraPathDirs().filter(dir => existsSync(dir) && !parts.includes(dir));
-    const last = codexAppDirs().filter(dir => !parts.includes(dir));
+    const sameDir = (a: string, b: string) =>
+        process.platform === 'win32' ? a.replace(/\\+$/, '').toLowerCase() === b.replace(/\\+$/, '').toLowerCase() : a === b;
+    const last = [...codexAppDirs(), ...windowsNodeDirs()].filter(dir => !parts.some(p => sameDir(p, dir)));
     return { key, value: [...toAdd, currentPath, ...last].join(path.delimiter) };
 }
 

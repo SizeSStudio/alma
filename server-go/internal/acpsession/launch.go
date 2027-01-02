@@ -85,7 +85,11 @@ func (h Host) pathExts(command string) []string {
 
 // commandCandidatesOnPath is commandCandidatesOnPath.
 func (h Host) commandCandidatesOnPath(command string) []string {
-	return h.commandCandidatesIn(command, h.widened(h.getenv("PATH")))
+	p := h.widened(h.getenv("PATH"))
+	for _, d := range h.nodeDirs() {
+		p += h.delim() + d
+	}
+	return h.commandCandidatesIn(command, p)
 }
 
 func (h Host) commandCandidatesIn(command, pathValue string) []string {
@@ -447,6 +451,25 @@ func (h Host) codexAppDirs() []string {
 	return nil
 }
 
+// nodeDirs is where Node's Windows installer and npm put their programs, for
+// a PATH that lost them: a room's background task found no npx on a computer
+// that runs it by hand (GitHub: #1847). They go last, so the Node a version
+// manager chose comes first.
+func (h Host) nodeDirs() []string {
+	if !h.win() {
+		return nil
+	}
+	var out []string
+	for _, d := range [][]string{{"ProgramFiles", "nodejs"}, {"LOCALAPPDATA", "Programs", "nodejs"}, {"APPDATA", "npm"}} {
+		if base := h.getenv(d[0]); base != "" {
+			if dir := filepath.Join(append([]string{base}, d[1:]...)...); fileExists(dir) {
+				out = append(out, dir)
+			}
+		}
+	}
+	return out
+}
+
 // widened is cur, a PATH, with the folders added to Windows' PATH since Alma
 // started behind it.
 func (h Host) widened(cur string) string {
@@ -679,8 +702,8 @@ func (h Host) AugmentedAcpPath() (key, value string) {
 	if len(add) > 0 {
 		cur = strings.Join(add, h.delim()) + h.delim() + cur
 	}
-	for _, d := range h.codexAppDirs() {
-		if !slices.Contains(parts, d) {
+	for _, d := range append(h.codexAppDirs(), h.nodeDirs()...) {
+		if !slices.ContainsFunc(parts, func(p string) bool { return h.sameDir(p, d) }) {
 			cur = strings.TrimSuffix(cur, h.delim()) + h.delim() + d
 		}
 	}
@@ -723,6 +746,30 @@ func (h Host) BuildAcpEnv(resolvedCommand string, apiEnv map[string]*string, res
 		}
 	}
 	return out
+}
+
+// sameDir reports whether two PATH entries are one folder; Windows minds
+// neither case nor a backslash at the end.
+func (h Host) sameDir(a, b string) bool {
+	if !h.win() {
+		return a == b
+	}
+	return strings.EqualFold(strings.TrimRight(a, `\`), strings.TrimRight(b, `\`))
+}
+
+// found is cfg with its program looked up again when it is only a name on
+// Windows. Node describes the turns Go leaves to it, and it looks on the PATH
+// Alma started with: a program added since comes back as its bare name, which
+// Windows does not start when it is a .cmd as npx is (GitHub: #1847). A
+// program for another computer is left as it is.
+func (h Host) found(cfg SessionConfig) SessionConfig {
+	if !h.win() || cfg.SpawnCwd != "" || cfg.StdinFirst != "" || cfg.Command == "" ||
+		strings.ContainsAny(cfg.Command, `/\`) || filepath.Ext(cfg.Command) != "" {
+		return cfg
+	}
+	sp := h.ResolveAcpSpawn(cfg.Command, cfg.Args)
+	cfg.Command, cfg.Args = sp.Command, sp.Args
+	return cfg
 }
 
 // ResolveAcpSpawn is resolveAcpSpawn.
