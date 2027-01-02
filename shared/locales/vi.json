@@ -7216,7 +7216,13 @@
             "showAll": "Hiện tất cả {{count}} dòng",
             "showLess": "Thu gọn",
             "cancel": "Huỷ (Esc)",
-            "submit": "Gửi"
+            "submit": "Gửi",
+            "questionOf": "Câu hỏi {{n}}/{{total}}",
+            "oneWaiting": "1 câu hỏi đang chờ",
+            "manyWaiting": "{{count}} câu hỏi đang chờ",
+            "answerOne": "Trả lời câu hỏi (⇧←)",
+            "answerMany": "Trả lời các câu hỏi (⇧←)",
+            "next": "Tiếp theo: {{question}}"
         },
         "screen": {
             "loading": "Đang đọc màn hình…",

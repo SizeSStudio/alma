@@ -7209,7 +7209,13 @@
             "showAll": "展開全部（{{count}} 行）",
             "showLess": "收起",
             "cancel": "取消（Esc）",
-            "submit": "提交"
+            "submit": "提交",
+            "questionOf": "第 {{n}}/{{total}} 題",
+            "oneWaiting": "有 1 個問題等你回答",
+            "manyWaiting": "有 {{count}} 個問題等你回答",
+            "answerOne": "回答問題（⇧←）",
+            "answerMany": "回答問題（⇧←）",
+            "next": "下一題：{{question}}"
         },
         "screen": {
             "loading": "正在讀取螢幕…",

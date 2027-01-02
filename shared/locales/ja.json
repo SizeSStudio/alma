@@ -7254,7 +7254,13 @@
             "showAll": "すべて表示（{{count}} 行）",
             "showLess": "折りたたむ",
             "cancel": "キャンセル（Esc）",
-            "submit": "送信"
+            "submit": "送信",
+            "questionOf": "質問 {{n}}/{{total}}",
+            "oneWaiting": "質問が 1 件あります",
+            "manyWaiting": "質問が {{count}} 件あります",
+            "answerOne": "質問に答える（⇧←）",
+            "answerMany": "質問に答える（⇧←）",
+            "next": "次の質問：{{question}}"
         },
         "screen": {
             "loading": "画面を読み込み中…",

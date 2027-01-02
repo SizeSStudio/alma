@@ -7248,7 +7248,13 @@
       "showAll": "Tüm {{count}} satırı göster",
       "showLess": "Daha az göster",
       "cancel": "İptal (Esc)",
-      "submit": "Gönder"
+      "submit": "Gönder",
+      "questionOf": "Soru {{n}}/{{total}}",
+      "oneWaiting": "1 soru yanıt bekliyor",
+      "manyWaiting": "{{count}} soru yanıt bekliyor",
+      "answerOne": "Soruyu yanıtla (⇧←)",
+      "answerMany": "Soruları yanıtla (⇧←)",
+      "next": "Sonraki: {{question}}"
     },
     "screen": {
       "loading": "Ekran okunuyor…",

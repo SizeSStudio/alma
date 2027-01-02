@@ -7277,7 +7277,13 @@
             "showAll": "展开全部（{{count}} 行）",
             "showLess": "收起",
             "cancel": "取消（Esc）",
-            "submit": "提交"
+            "submit": "提交",
+            "questionOf": "第 {{n}}/{{total}} 题",
+            "oneWaiting": "有 1 个问题等你回答",
+            "manyWaiting": "有 {{count}} 个问题等你回答",
+            "answerOne": "回答问题（⇧←）",
+            "answerMany": "回答问题（⇧←）",
+            "next": "下一题：{{question}}"
         },
         "screen": {
             "loading": "正在读取屏幕…",

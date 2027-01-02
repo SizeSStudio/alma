@@ -7293,7 +7293,13 @@
             "showAll": "Show all {{count}} lines",
             "showLess": "Show less",
             "cancel": "Cancel (Esc)",
-            "submit": "Submit"
+            "submit": "Submit",
+            "questionOf": "Question {{n}}/{{total}}",
+            "oneWaiting": "1 question waiting",
+            "manyWaiting": "{{count}} questions waiting",
+            "answerOne": "Answer question (⇧←)",
+            "answerMany": "Answer questions (⇧←)",
+            "next": "Next: {{question}}"
         },
         "screen": {
             "loading": "Reading the screen…",
