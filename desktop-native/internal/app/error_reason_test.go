@@ -91,7 +91,7 @@ func TestCutReplyShowsWhy(t *testing.T) {
 		{name: "limit-zh-dark", lang: "zh-CN", dark: true, e: map[string]any{"message": "You have hit your 5-hour limit", "statusCode": 429,
 			"resetAt": time.Now().Add(3 * time.Hour).UTC().Format(time.RFC3339)},
 			want: []string{"已达到用量上限", "You have hit your 5-hour limit"}},
-		{name: "refused-zh-light", lang: "zh-CN", e: map[string]any{"message": trace}, want: []string{"连不上服务器", "详情"}, never: []string{"net.go:81"}},
+		{name: "refused-zh-light", lang: "zh-CN", e: map[string]any{"message": trace}, want: []string{"连不上服务器", "详情", "选择模型..."}, never: []string{"net.go:81"}},
 		{name: "old-light", lang: "en", want: []string{"may be incomplete"}, never: []string{"Details"}},
 	} {
 		i18n.SetLanguage(tc.lang)
