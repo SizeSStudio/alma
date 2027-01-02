@@ -8218,6 +8218,7 @@
     },
     "responding": "{{name}} yanıt veriyor…",
     "thinking": "{{name}} düşünüyor",
+    "compacting": "{{name}} konuşmayı özetliyor",
     "thinkingTwo": "{{a}} ve {{b}} düşünüyor",
     "thinkingMore": "{{a}} ve {{n}} daha düşünüyor",
     "errOpenDM": "Bot DM'si açılamadı: {{error}}",

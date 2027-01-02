@@ -8269,6 +8269,7 @@
         },
         "responding": "{{name}} 답변 중…",
         "thinking": "{{name}} 생각 중",
+        "compacting": "{{name}} 대화 압축 중",
         "thinkingTwo": "{{a}}, {{b}} 생각 중",
         "thinkingMore": "{{a}} 외 {{n}}명 생각 중",
         "errOpenDM": "봇 DM을 열지 못했어요: {{error}}",

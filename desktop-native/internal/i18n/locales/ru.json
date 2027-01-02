@@ -8318,6 +8318,10 @@
         "download": "Скачать"
     },
     "bots": {
+        "thinking": "{{name}} думает",
+        "compacting": "{{name}} сжимает разговор",
+        "thinkingTwo": "{{a}} и {{b}} думают",
+        "thinkingMore": "{{a}} и ещё {{n}} думают",
         "topics": {
             "new": "Новая тема",
             "hide": "Скрыть темы",

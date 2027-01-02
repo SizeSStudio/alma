@@ -994,7 +994,8 @@ struct ChatView: View {
                 if model.isGenerating, !botSpeakers.isEmpty {
                     BotSpeakingCapsule(
                         speakers: botSpeakers,
-                        startedAt: TurnStatusCapsules.turnStart(model.shown)
+                        startedAt: TurnStatusCapsules.turnStart(model.shown),
+                        compacting: app.bots.isCompacting(botSpeakers[0], in: model.threadId)
                     )
                     .transition(.opacity)
                 }

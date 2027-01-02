@@ -8217,6 +8217,10 @@
         "download": "ダウンロード"
     },
     "bots": {
+        "thinking": "{{name}} が考え中",
+        "compacting": "{{name}} が会話を圧縮中",
+        "thinkingTwo": "{{a}} と {{b}} が考え中",
+        "thinkingMore": "{{a}} と他 {{n}} 人が考え中",
         "topics": {
             "new": "新しいトピック",
             "hide": "トピックを隠す",

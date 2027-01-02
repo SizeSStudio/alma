@@ -8271,6 +8271,7 @@
         },
         "responding": "{{name}} is responding…",
         "thinking": "{{name}} is thinking",
+        "compacting": "{{name}} is compacting the conversation",
         "thinkingTwo": "{{a}} and {{b}} are thinking",
         "thinkingMore": "{{a}} and {{n}} more are thinking",
         "errOpenDM": "Couldn't open bot DM: {{error}}",

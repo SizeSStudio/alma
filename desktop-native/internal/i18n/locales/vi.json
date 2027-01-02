@@ -8172,6 +8172,7 @@
         },
         "responding": "{{name}} đang trả lời…",
         "thinking": "{{name}} đang suy nghĩ",
+        "compacting": "{{name}} đang nén cuộc trò chuyện",
         "thinkingTwo": "{{a}} và {{b}} đang suy nghĩ",
         "thinkingMore": "{{a}} và {{n}} khác đang suy nghĩ",
         "errOpenDM": "Không thể mở DM của bot: {{error}}",
