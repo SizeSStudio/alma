@@ -143,6 +143,7 @@ func (s *Server) herdrGoRuntime(o herdr.RuntimeOptions) *herdr.Runtime {
 	svc.DoneChanged = rt.RuntimeDone()
 	svc.SmartCategoriesChanged = rt.RuntimeSmartCategories()
 	svc.SmartCategories = s.newHerdrSmartClassify(rt)
+	s.recruitIn(rt)
 	svc.MainChats = s.herdrMainChats
 	if rt.CoreSource != nil {
 		rt.CoreSource.MainChats = s.herdrMainChats

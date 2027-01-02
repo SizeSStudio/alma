@@ -63,7 +63,7 @@ func TestRegistryCRUDTemplatesProposalsGroupsAndSpend(t *testing.T) {
 	}
 
 	// Templates exist.
-	tpls := reg.ListTemplates()
+	tpls := reg.ListTemplates(ctx)
 	if len(tpls) < 6 {
 		t.Fatalf("expected >=6 templates, got %d", len(tpls))
 	}
@@ -111,7 +111,7 @@ func TestRegistryCRUDTemplatesProposalsGroupsAndSpend(t *testing.T) {
 	if prop.Status != "pending" {
 		t.Fatalf("expected pending proposal, got %q", prop.Status)
 	}
-	decided, created, err := reg.DecideProposal(ctx, prop.ID, true)
+	decided, created, err := reg.DecideProposal(ctx, prop.ID, true, CreateBotInput{})
 	if err != nil {
 		t.Fatalf("DecideProposal approve: %v", err)
 	}

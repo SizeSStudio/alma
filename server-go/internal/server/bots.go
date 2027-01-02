@@ -119,6 +119,18 @@ func (s *Server) initBots(ths *threadshttp.Service, gen *toolgen.Service) {
 		EnsureDMThread: func(ctx context.Context, bot *bots.BotProfile) (string, error) {
 			return s.ensureBotDMThread(ctx, bot)
 		},
+		SayInDM: func(ctx context.Context, bot *bots.BotProfile, text string) {
+			if bot.DmThreadID != nil {
+				who := reg.AuthorOf(bot)
+				host.PostRoomMessage(ctx, *bot.DmThreadID, text, &who, nil, "bot_hired")
+			}
+		},
+		Recruiting: func() any {
+			if s.recruits == nil {
+				return nil
+			}
+			return s.recruits.Status()
+		},
 		FetchURL: func(ctx context.Context, url string) (int, []byte, error) {
 			ctx, cancel := context.WithTimeout(ctx, 50*time.Second)
 			defer cancel()

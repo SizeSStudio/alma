@@ -134,6 +134,7 @@ import (
 	"github.com/yetone/alma/server-go/internal/ptcstats"
 	"github.com/yetone/alma/server-go/internal/raftbridge"
 	"github.com/yetone/alma/server-go/internal/rearview"
+	"github.com/yetone/alma/server-go/internal/recruit"
 	"github.com/yetone/alma/server-go/internal/refs"
 	"github.com/yetone/alma/server-go/internal/remotehosts"
 	"github.com/yetone/alma/server-go/internal/router"
@@ -233,6 +234,7 @@ type Server struct {
 	Plugins   *plugins.Service // B94
 	Health    *health.Service
 	soulGrow  *soulgrow.Service
+	recruits  *recruit.Service
 	smartAlma *smartclassify.Service
 	SettingsW *wshub.Channel
 	SmallWS   *smallws.Hubs // G9: /ws/memory, /ws/skills, /ws/mcp-resources, /ws/debug-sse (nil: Node's)
@@ -334,6 +336,7 @@ type Server struct {
 	analysis           *toolanalysis.Bridge      // the turns' auto tool selection (toolanalysis.NodeBridgePath)
 	titles             *threadshttp.Service      // go-bridge(title): threadshttp.TitleSchedulePath
 	botThreads         *threadshttp.Service      // initBots: reviveBotDM
+	herdrRecruits      *herdr.Runtime            // recruitIn
 	botNewChatMu       sync.Mutex                // newBotChat: one at a time
 	afterTurn          *afterturn.Service        // G5c: a Go turn's after-turn pipelines
 	toolGroupSummaries *toolgroupsummary.Service // persisted human-readable step summaries (Alma + Herdr)
@@ -2538,6 +2541,8 @@ func New(cfg Config) *Server {
 	s.MemSleep = &memories.Sleep{Gen: memGen, NodeMerge: s.Bridge.MemorySleepMerge, Event: s.memorySleepEvent} // B76
 	s.soulGrow = s.newSoulGrowth()
 	soulgrow.Register(r, s.soulGrow)
+	s.recruits = s.newRecruit()
+	recruit.Register(r, s.recruits)
 	// go-bridge(memory-status): readiness answered in Go once Node's memory
 	// service said it initialized (ALMA_NODE_MEMORY_STATUS=1: always Node).
 	memRebuild := &memories.Rebuild{
@@ -3030,6 +3035,9 @@ func (s *Server) Run(ctx context.Context) error {
 	}
 	if s.Registry.Enabled(soulgrow.Group) && s.soulGrow != nil {
 		go s.soulGrow.RunScheduler(ctx, s.goReady)
+	}
+	if s.Registry.Enabled(bots.Group) && s.recruits != nil {
+		go s.recruits.RunScheduler(ctx, s.goReady)
 	}
 	if s.trash != nil && s.Registry.Enabled(threadshttp.Group) {
 		go s.trash.RunAutoArchive(ctx, s.goReady, func(ctx context.Context) (float64, error) {
