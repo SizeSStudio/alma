@@ -3697,9 +3697,6 @@
     "bots": {
       "title": "Botlar ve Odalar",
       "defaultModel": "Varsayılan model",
-      "proposals": "Önerilen botlar",
-      "approve": "Onayla",
-      "dismiss": "Reddet",
       "heading": "Kişisel Botlar",
       "badgeDefault": "Varsayılan",
       "badgeDisabled": "Kapalı",
@@ -3716,7 +3713,6 @@
         "planner": "Planlayıcı",
         "evaluator": "Değerlendirici"
       },
-      "namePlaceholder": "Tasarımcı",
       "rolePlaceholder": "Neyde iyi olduğu",
       "createBot": "Bot Oluştur",
       "openDM": "1:1 DM Aç",
@@ -3733,9 +3729,7 @@
       "enabledHint": "Devre dışı bırakılan botlar bahsiyetlere yanıt vermez veya odalara katılmaz.",
       "proactive": "Etkin",
       "proactiveHint": "Bu botun zamanlanmış kontrol etmesi ve arkaplan görevleri çalışmasına izin verin.",
-      "saveProfile": "Profili Kaydet",
       "soulPlaceholder": "Bu botun kişiliğini, rolünü, güçlü yönlerini ve sınırlarını tanımlayın…",
-      "saveSoul": "SOUL.md'yi Kaydet",
       "groupMode": {
         "on_mention": "Bahsedildiğinde",
         "active": "Her mesajda",
@@ -3766,12 +3760,7 @@
       "budget": "Bütçe",
       "members": "Üyeler",
       "createRoom": "Oda Oluştur",
-      "msgCreated": "{{name}} adlı bot oluşturuldu}",
-      "msgSavedProfile": "Bot profili kaydedildi",
-      "msgSavedSoul": "SOUL.md kaydedildi",
       "msgDeleted": "Bot silindi",
-      "msgProposalApproved": "Tevkif onaylandı",
-      "msgProposalDismissed": "Tevkif reddedildi",
       "msgJoinedGroup": "Bot grup sohbetine katıldı",
       "msgLeftGroup": "Bot grubu terk etti",
       "errPickMember": "En az bir bot üyesi seçin",
@@ -3835,8 +3824,6 @@
       },
       "memory": {
         "title": "Bellek",
-        "saved": "MEMORY.md kaydedildi",
-        "save": "MEMORY.md'yi kaydet",
         "searchPlaceholder": "Bu botun belleğinde ara",
         "placeholder": "Bu botun daima hatırlaması gerekenler…",
         "notes": "Günlük notlar",
@@ -3847,7 +3834,6 @@
       },
       "userTitle": "Kiminle konuşur (USER.md)",
       "userPlaceholder": "İsimleri, nasıl hitap edilecekleri… Boşsa: kendi profiliniz.",
-      "msgSavedUser": "USER.md kaydedildi",
       "avatarPicture": "Resim",
       "pictureUnreadable": "Bu resim okunamıyor. PNG, JPEG, WebP veya GIF kullanın.",
       "tryAgain": "Tekrar deneyin",
@@ -3869,7 +3855,15 @@
       "chooseAnother": "Başka seç…",
       "addChat": "Sohbet ekle",
       "app": "Uygulama",
-      "join": "Katıl"
+      "join": "Katıl",
+      "handle": "Kullanıcı adı",
+      "message": "Mesaj gönder",
+      "saved": "Kaydedildi",
+      "notSaved": "Kaydedilmedi",
+      "tabProfile": "Profil",
+      "tabChats": "Sohbetler",
+      "turnOn": "Aç",
+      "turnOff": "Kapat"
     }
   },
   "main": {
@@ -8224,7 +8218,8 @@
       "newRoom": "Yeni oda",
       "newRoomWith": "Yeni oda @{{slug}}",
       "viewBubbles": "DM'leri Balon olarak göster",
-      "viewChat": "DM'leri Sohbet Görünümünde göster"
+      "viewChat": "DM'leri Sohbet Görünümünde göster",
+      "new": "Yeni bot veya oda"
     },
     "room": {
       "roleLead": "Lider",
@@ -8275,6 +8270,26 @@
       "autoThree": "{{a}}, {{b}} ve {{c}}",
       "autoMore": "{{a}}, {{b}} & {{n}} daha",
       "create": "Oda oluştur"
+    },
+    "apply": {
+      "title": "Adaylar",
+      "for": "{{project}} için {{title}} adayı",
+      "as": "{{title}} adayı",
+      "row": "{{project}} için {{title}}",
+      "duties": "Yapacakları",
+      "hire": "İşe al",
+      "notNeeded": "Gerek yok",
+      "see": "Görüntüle",
+      "refused": "{{name}} bu iş için tekrar sormayacak",
+      "positions": "Açık pozisyonlar",
+      "switch": "Botlar başvurabilsin",
+      "switchDesc": "Alma günde bir kez projelerinde neyin eksik olduğuna bakar, uygun bir bot da başvurur",
+      "look": "Açık pozisyonları ara",
+      "lookNow": "Şimdi ara",
+      "looking": "Aranıyor…",
+      "none": "Şu anda açık pozisyon yok",
+      "noModel": "Alma'nın projelerine bakabilmesi için önce bir model seç",
+      "failed": "Projelerine bakılamadı. Daha sonra tekrar dene."
     }
   },
   "serverProblem": {

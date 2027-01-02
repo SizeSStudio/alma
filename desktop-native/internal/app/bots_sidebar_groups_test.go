@@ -171,10 +171,10 @@ func TestSidebarAlmaIsListedOnce(t *testing.T) {
 			tt.ClickAt(hdr.X+hdr.W/2, hdr.Y+hdr.H/2)
 			tt.Frame()
 			if a.settingsOpen || a.sw.tab != "" {
-				t.Fatalf("mode %q: the empty group's header opened Settings (%q), want it to unfold", mode, a.sw.tab)
+				t.Fatalf("mode %q: the empty group's header opened Settings (%q), want it to fold", mode, a.sw.tab)
 			}
-			if !a.sbBotsOpen("bots") {
-				t.Fatalf("mode %q: a click on the empty group's header left it folded", mode)
+			if a.sbBotsOpen("bots") {
+				t.Fatalf("mode %q: a click on the empty group's header left it open", mode)
 			}
 			srv.Close()
 		}

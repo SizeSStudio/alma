@@ -3703,9 +3703,6 @@
         "bots": {
             "title": "機器人與房間",
             "defaultModel": "預設模型",
-            "proposals": "待核准的機器人",
-            "approve": "批准",
-            "dismiss": "忽略",
             "heading": "個人機器人",
             "badgeDefault": "預設",
             "unanswered": "Alma 的伺服器目前不回應機器人和房間的請求。請重啟 Alma；如果還是不行，請重新安裝最新版本。",
@@ -3724,7 +3721,6 @@
                 "planner": "規劃師",
                 "evaluator": "評審員"
             },
-            "namePlaceholder": "設計師",
             "rolePlaceholder": "它擅長什麼",
             "createBot": "建立機器人",
             "openDM": "開啟私聊",
@@ -3741,9 +3737,7 @@
             "enabledHint": "停用後，該機器人不會回應 @ 提及，也不會參與協作房間。",
             "proactive": "主動模式",
             "proactiveHint": "允許該機器人執行排程巡檢和背景任務。",
-            "saveProfile": "儲存設定",
             "soulPlaceholder": "定義這個機器人的人格、角色、專長和邊界…",
-            "saveSoul": "儲存 SOUL.md",
             "userTitle": "聊天對象（USER.md）",
             "userPlaceholder": "對方的名字、怎麼稱呼…留空就用你自己的資料。",
             "groupMode": {
@@ -3776,13 +3770,7 @@
             "budget": "預算",
             "members": "成員",
             "createRoom": "建立房間",
-            "msgCreated": "已建立機器人 {{name}}",
-            "msgSavedProfile": "已儲存機器人設定",
-            "msgSavedSoul": "已儲存 SOUL.md",
-            "msgSavedUser": "已儲存 USER.md",
             "msgDeleted": "已刪除機器人",
-            "msgProposalApproved": "已批准提案",
-            "msgProposalDismissed": "已忽略提案",
             "msgJoinedGroup": "機器人已加入群聊",
             "msgLeftGroup": "機器人已退出群聊",
             "errPickMember": "請至少選擇一個機器人成員",
@@ -3848,8 +3836,6 @@
             },
             "memory": {
                 "title": "記憶",
-                "saved": "已儲存 MEMORY.md",
-                "save": "儲存 MEMORY.md",
                 "searchPlaceholder": "搜尋這個機器人的記憶",
                 "placeholder": "這個機器人應該一直記住的事…",
                 "notes": "每日筆記",
@@ -3875,7 +3861,15 @@
             "chooseAnother": "換一張…",
             "addChat": "新增對話",
             "app": "應用程式",
-            "join": "加入"
+            "join": "加入",
+            "handle": "使用者名稱",
+            "message": "傳訊息",
+            "saved": "已儲存",
+            "notSaved": "未儲存",
+            "tabProfile": "資料",
+            "tabChats": "對話",
+            "turnOn": "啟用",
+            "turnOff": "停用"
         }
     },
     "main": {
@@ -8167,12 +8161,13 @@
             "manage": "管理",
             "main": "主",
             "bots": "機器人",
-            "botsWithNew": "機器人（{{count}} 個新提案）",
+            "botsWithNew": "機器人（{{count}} 個應徵）",
             "rooms": "房間",
             "newRoom": "新增房間",
             "newRoomWith": "和 @{{slug}} 新增房間",
             "viewBubbles": "私聊改用氣泡檢視",
-            "viewChat": "私聊改用普通聊天檢視"
+            "viewChat": "私聊改用普通聊天檢視",
+            "new": "新增機器人或房間"
         },
         "room": {
             "roleLead": "主導",
@@ -8223,6 +8218,26 @@
             "autoThree": "{{a}}、{{b}} 和 {{c}}",
             "autoMore": "{{a}}、{{b}} 和另外 {{n}} 位",
             "create": "建立房間"
+        },
+        "apply": {
+            "title": "應徵者",
+            "for": "想應徵 {{project}} 的{{title}}",
+            "as": "想應徵{{title}}",
+            "row": "應徵 {{project}} {{title}}",
+            "duties": "上任後負責",
+            "hire": "錄用",
+            "notNeeded": "不需要",
+            "see": "查看",
+            "refused": "{{name}} 不會再來應徵這個職位",
+            "positions": "空缺職位",
+            "switch": "讓機器人主動應徵",
+            "switchDesc": "Alma 每天看一次各個專案缺什麼人手，由合適的機器人來應徵",
+            "look": "尋找空缺職位",
+            "lookNow": "立即尋找",
+            "looking": "正在尋找…",
+            "none": "目前沒有空缺職位",
+            "noModel": "先選一個模型，Alma 才能查看你的專案",
+            "failed": "沒能查看你的專案，請稍後再試。"
         }
     },
     "cards": {

@@ -283,15 +283,13 @@ func (a *App) sbBotsGroups(c *ui.Context, p *theme.Palette) {
 	T := i18n.T
 	ui.Column(c.Key("sb-bots")).Shrink(0).Children(func() {
 		title := T("bots.sidebar.bots", "Bots")
-		if n := len(a.bots.proposals); n > 0 {
+		if n := len(a.bots.proposals); n > 0 && !a.sbBotsOpen("bots") { // open, they stand right under it
 			title = T("bots.sidebar.botsWithNew", "Bots ({{count}} new)", "count", n)
 		}
 		bots := a.sbBotsListed()
 		open := a.sbBotsHeader(c, p, "bots", title, true)
 		a.sbBotsRows(c, "bots", open, func() {
-			if len(bots) == 0 {
-				a.sbBotsNone(c, p)
-			}
+			a.sbBotsApplicants(c, p)
 			for _, bot := range bots {
 				active := bot.DmThreadID != nil && *bot.DmThreadID != "" && a.current == *bot.DmThreadID
 				row := a.sbBotsRow(c, p, "sb-bot-"+bot.ID, bot.Name, active)
@@ -332,6 +330,9 @@ func (a *App) sbBotsGroups(c *ui.Context, p *theme.Palette) {
 				}
 				a.sbBotTopicRows(c, p, &bot, topics)
 			}
+			if !a.botsOwn() {
+				a.sbBotsNewRow(c, p)
+			}
 		})
 		if len(a.bots.rooms) == 0 {
 			return
@@ -368,40 +369,10 @@ func (a *App) sbBotsRows(c *ui.Context, key string, open bool, rows func()) {
 	})
 }
 
-// sbBotsNone is what Bots holds while it lists no bot: the ones waiting for
-// a yes, if any, and New bot. Each opens Settings → Bots by its name; the
-// header itself only folds.
-func (a *App) sbBotsNone(c *ui.Context, p *theme.Palette) {
-	row := func(key, label string, icon *ui.SVG) bool {
-		b := a.sbBotsRow(c, p, key, label, false)
-		fg := p.MutedForeground.Alpha(0.75)
-		if b.Hovered() {
-			fg = p.Foreground
-		}
-		fg = fadeColor(b, fgKey{}, fg, hoverDuration)
-		b.Children(func() {
-			ui.Box(c).Size(16, 16).Shrink(0).Justify(ui.Center).AlignItems(ui.Center).Children(func() {
-				ui.Icon(c, icon).Size(13, 13).TextColor(fg)
-			})
-			sbBotsRowText(c, p, label, false).TextColor(fg)
-		})
-		return b.Clicked()
-	}
-	T := i18n.T
-	if len(a.bots.proposals) > 0 && row("sb-bots-proposed", T("settings.bots.proposals", "Proposed bots"), bpIBot) {
-		a.showSettings("bots", "")
-	}
-	if row("sb-bots-new", T("settings.bots.newBot", "New bot"), sbIPlus) {
-		pageState[botsSettingsState](&a.sw, "bots").newOpen = true
-		a.showSettings("bots", "")
-	}
-}
-
 // sbBotsHeader draws a group's header, Manage after Bots', and reports
-// whether the group is open; a click folds or opens it, whatever it holds:
-// with no bot to list it opened Settings, under an arrow that said it
-// unfolds. Under the pointer a + shows before Manage (or at Rooms' end):
-// New room, whose popover drops from the header (bots_newroom.go).
+// whether the group is open; a click folds or opens it. A + stands before
+// Manage (at Rooms' end it shows under the pointer): a new bot or room
+// (bots_newroom.go).
 func (a *App) sbBotsHeader(c *ui.Context, p *theme.Palette, key, title string, manage bool) bool {
 	open := a.sbBotsOpen(key)
 	// Laid out as every group's header (sidebar_head.go), so Bots reads as
@@ -480,10 +451,8 @@ func sbBotsRowText(c *ui.Context, p *theme.Palette, s string, active bool) ui.El
 // sbBotsUIKey is settings.ui's {bots, rooms} → open, this computer's.
 const sbBotsUIKey = "botsSidebarSections"
 
-// sbBotsOpen is whether the group key is open: as last left, else open
-// when it holds something of the user's (a bot of their own or a
-// proposal; any room). Bots with none to list waits for a click, unless
-// one is proposed.
+// sbBotsOpen is whether the group key is open: as last left, else Bots is,
+// with the way to a first bot in it, and Rooms once there is one.
 func (a *App) sbBotsOpen(key string) bool {
 	if open, ok := a.sbBotsKept(key); ok {
 		return open
@@ -491,10 +460,7 @@ func (a *App) sbBotsOpen(key string) bool {
 	if key == "rooms" {
 		return len(a.bots.rooms) > 0
 	}
-	if len(a.sbBotsListed()) == 0 {
-		return len(a.bots.proposals) > 0
-	}
-	return a.botsHasExtras()
+	return true
 }
 
 // sbBotsKept is how the group key was last left, if it ever was.
@@ -523,7 +489,7 @@ func (a *App) sbBotsSetOpen(key string, open bool) {
 // botsOpenEditor opens Settings → Bots with botID's editor showing.
 func (a *App) botsOpenEditor(botID string) {
 	st := pageState[botsSettingsState](&a.sw, "bots")
-	st.selectedBotID, st.loadedBotID = botID, ""
+	a.botsShow(st, botID, "")
 	a.showSettings("bots", "")
 }
 

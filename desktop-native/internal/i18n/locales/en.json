@@ -3711,9 +3711,6 @@
         "bots": {
             "title": "Bots & rooms",
             "defaultModel": "Default model",
-            "proposals": "Proposed bots",
-            "approve": "Approve",
-            "dismiss": "Dismiss",
             "heading": "Personal bots",
             "badgeDefault": "Default",
             "unanswered": "Alma's server doesn't answer for bots and rooms right now. Restart Alma; if that doesn't help, install the latest version again.",
@@ -3732,7 +3729,6 @@
                 "planner": "Planner",
                 "evaluator": "Evaluator"
             },
-            "namePlaceholder": "Designer",
             "rolePlaceholder": "What it is good at",
             "createBot": "Create bot",
             "openDM": "Open 1:1 DM",
@@ -3749,9 +3745,7 @@
             "enabledHint": "Disabled bots do not answer mentions or join rooms.",
             "proactive": "Proactive",
             "proactiveHint": "Allow this bot to run scheduled check-ins and background tasks.",
-            "saveProfile": "Save profile",
             "soulPlaceholder": "Define this bot's persona, role, strengths, and boundaries…",
-            "saveSoul": "Save SOUL.md",
             "userTitle": "Who it talks with (USER.md)",
             "userPlaceholder": "Their name, how to address them… Empty: your own profile.",
             "groupMode": {
@@ -3784,13 +3778,7 @@
             "budget": "Budget",
             "members": "Members",
             "createRoom": "Create room",
-            "msgCreated": "Created bot {{name}}",
-            "msgSavedProfile": "Saved bot profile",
-            "msgSavedSoul": "Saved SOUL.md",
-            "msgSavedUser": "Saved USER.md",
             "msgDeleted": "Deleted bot",
-            "msgProposalApproved": "Proposal approved",
-            "msgProposalDismissed": "Proposal dismissed",
             "msgJoinedGroup": "Bot joined group chat",
             "msgLeftGroup": "Bot left group chat",
             "errPickMember": "Pick at least one bot member",
@@ -3856,8 +3844,6 @@
             },
             "memory": {
                 "title": "Memory",
-                "saved": "Saved MEMORY.md",
-                "save": "Save MEMORY.md",
                 "searchPlaceholder": "Search this bot's memory",
                 "placeholder": "What this bot should always remember…",
                 "notes": "Daily notes",
@@ -3883,7 +3869,15 @@
             "chooseAnother": "Choose another…",
             "addChat": "Add a chat",
             "app": "App",
-            "join": "Join"
+            "join": "Join",
+            "handle": "Handle",
+            "message": "Message",
+            "saved": "Saved",
+            "notSaved": "Not saved",
+            "tabProfile": "Profile",
+            "tabChats": "Chats",
+            "turnOn": "Turn on",
+            "turnOff": "Turn off"
         }
     },
     "main": {
@@ -8278,7 +8272,8 @@
             "resetOrder": "Restore Default Order",
             "newRoomWith": "New room with @{{slug}}",
             "viewBubbles": "Show DMs as Bubbles",
-            "viewChat": "Show DMs in the Chat View"
+            "viewChat": "Show DMs in the Chat View",
+            "new": "New bot or room"
         },
         "room": {
             "roleLead": "Lead",
@@ -8329,6 +8324,26 @@
             "autoThree": "{{a}}, {{b}} & {{c}}",
             "autoMore": "{{a}}, {{b}} & {{n}} more",
             "create": "Create room"
+        },
+        "apply": {
+            "title": "Applicants",
+            "for": "Applying as {{title}} for {{project}}",
+            "as": "Applying as {{title}}",
+            "row": "{{title}} for {{project}}",
+            "duties": "What it will do",
+            "hire": "Hire",
+            "notNeeded": "Not needed",
+            "see": "View",
+            "refused": "{{name}} won't ask again",
+            "positions": "Open positions",
+            "switch": "Let bots apply",
+            "switchDesc": "Once a day Alma looks at what your projects need, and a bot asks to take it on",
+            "look": "Look for open positions",
+            "lookNow": "Look now",
+            "looking": "Looking…",
+            "none": "No open positions right now",
+            "noModel": "Pick a model first, so Alma can look at your projects",
+            "failed": "Couldn't look at your projects. Try again later."
         }
     },
     "cards": {

@@ -3693,9 +3693,6 @@
         "bots": {
             "title": "ボット＆ルーム",
             "defaultModel": "デフォルトモデル",
-            "proposals": "提案中のボット",
-            "approve": "承認",
-            "dismiss": "却下",
             "heading": "パーソナルボット",
             "badgeDefault": "デフォルト",
             "unanswered": "Alma のサーバーがボットとルームのリクエストに応答していません。Alma を再起動し、直らない場合は最新版を入れ直してください。",
@@ -3714,7 +3711,6 @@
                 "planner": "プランナー",
                 "evaluator": "評価者"
             },
-            "namePlaceholder": "デザイナー",
             "rolePlaceholder": "得意なこと",
             "createBot": "ボットを作成",
             "openDM": "1:1 DM を開く",
@@ -3731,9 +3727,7 @@
             "enabledHint": "無効にしたボットはメンションに応答せず、ルームにも参加しません。",
             "proactive": "プロアクティブ",
             "proactiveHint": "定期チェックインやバックグラウンドタスクの実行を許可します。",
-            "saveProfile": "プロフィールを保存",
             "soulPlaceholder": "このボットの人格、役割、得意分野、境界を定義…",
-            "saveSoul": "SOUL.md を保存",
             "userTitle": "会話の相手（USER.md）",
             "userPlaceholder": "相手の名前、呼び方…空ならあなたのプロフィールを使います。",
             "groupMode": {
@@ -3766,13 +3760,7 @@
             "budget": "予算",
             "members": "メンバー",
             "createRoom": "ルームを作成",
-            "msgCreated": "ボット「{{name}}」を作成しました",
-            "msgSavedProfile": "ボットのプロフィールを保存しました",
-            "msgSavedSoul": "SOUL.md を保存しました",
-            "msgSavedUser": "USER.md を保存しました",
             "msgDeleted": "ボットを削除しました",
-            "msgProposalApproved": "提案を承認しました",
-            "msgProposalDismissed": "提案を却下しました",
             "msgJoinedGroup": "ボットがグループチャットに参加しました",
             "msgLeftGroup": "ボットがグループチャットから退出しました",
             "errPickMember": "ボットメンバーを 1 人以上選択してください",
@@ -3838,8 +3826,6 @@
             },
             "memory": {
                 "title": "メモリー",
-                "saved": "MEMORY.md を保存しました",
-                "save": "MEMORY.md を保存",
                 "searchPlaceholder": "このボットのメモリーを検索",
                 "placeholder": "このボットが常に覚えておくべきこと…",
                 "notes": "デイリーノート",
@@ -3865,7 +3851,15 @@
             "chooseAnother": "別の画像を選ぶ…",
             "addChat": "チャットを追加",
             "app": "アプリ",
-            "join": "参加"
+            "join": "参加",
+            "handle": "ハンドル",
+            "message": "メッセージ",
+            "saved": "保存しました",
+            "notSaved": "保存できていません",
+            "tabProfile": "プロフィール",
+            "tabChats": "チャット",
+            "turnOn": "オンにする",
+            "turnOff": "オフにする"
         }
     },
     "main": {
@@ -8228,7 +8222,8 @@
             "resetOrder": "元の順序に戻す",
             "newRoomWith": "@{{slug}} と新しいルーム",
             "viewBubbles": "DM を吹き出しで表示",
-            "viewChat": "DM を通常のチャット表示にする"
+            "viewChat": "DM を通常のチャット表示にする",
+            "new": "新しいボットまたはルーム"
         },
         "room": {
             "roleLead": "リード",
@@ -8279,6 +8274,26 @@
             "autoThree": "{{a}}、{{b}}、{{c}}",
             "autoMore": "{{a}}、{{b}} ほか {{n}} 名",
             "create": "ルームを作成"
+        },
+        "apply": {
+            "title": "応募者",
+            "for": "{{project}} の{{title}}に応募",
+            "as": "{{title}}に応募",
+            "row": "{{project}} の{{title}}に応募",
+            "duties": "担当すること",
+            "hire": "採用",
+            "notNeeded": "不要",
+            "see": "見る",
+            "refused": "{{name}} はもう応募しません",
+            "positions": "募集中のポジション",
+            "switch": "ボットの応募を受け付ける",
+            "switchDesc": "Alma が 1 日 1 回、プロジェクトに足りない役割を調べ、合うボットが応募します",
+            "look": "足りない役割を探す",
+            "lookNow": "今すぐ探す",
+            "looking": "探しています…",
+            "none": "今のところ足りない役割はありません",
+            "noModel": "Alma がプロジェクトを調べられるよう、先にモデルを選んでください",
+            "failed": "プロジェクトを調べられませんでした。あとでもう一度お試しください。"
         }
     },
     "cards": {

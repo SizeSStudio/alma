@@ -864,6 +864,11 @@ func (a *App) settingsNavRow(c *ui.Context, p *theme.Palette, t settingsTab) {
 		if t.id != s.tab {
 			a.provSortAfresh(t.id) // settings_providers_models.go
 		}
+		if t.id == s.tab {
+			if sub := a.settingsSubOf(t.id); sub != nil {
+				sub.back()
+			}
+		}
 		s.tab = t.id
 		a.settingsTab = t.id
 		if a.swTree() == nil {
@@ -880,6 +885,10 @@ func (a *App) settingsMain(c *ui.Context, p *theme.Palette) {
 			cur = t
 		}
 	}
+	sub, view := a.settingsSubOf(s.tab), s.tab
+	if sub != nil {
+		view += "/" + sub.key
+	}
 	ui.Column(c).Grow(1).MinWidth(0).Children(func() {
 		// Header: the section's icon and name. The window's buttons
 		// sit over its right end on Windows and Linux, so it keeps
@@ -892,18 +901,34 @@ func (a *App) settingsMain(c *ui.Context, p *theme.Palette) {
 			ui.Row(c).Gap(mgCrumbGap).AlignItems(ui.Center).Height(swTitleLH).Children(func() {
 				ui.Text(c, i18n.T("settings.title", "Settings")).FontSize(13.5).LineHeight(swTitleLH / 13.5).TextColor(p.MutedForeground).MaxLines(1)
 				ui.Text(c, "/").FontSize(13.5).LineHeight(swTitleLH / 13.5).TextColor(p.Scrollbar).MaxLines(1)
-				ui.Text(c, cur.name()).FontSize(13.5).FontWeight(600).LineHeight(swTitleLH / 13.5).TextColor(p.Foreground).MaxLines(1).Ellipsis("…")
+				name := cur.name()
+				if sub != nil { // a bot's page: the section takes you back
+					b := ui.ButtonBase(c.Key("crumb-back")).Label(name)
+					fg := p.MutedForeground
+					if b.Hovered() {
+						fg = p.Foreground
+					}
+					b.Children(func() {
+						ui.Text(c, name).FontSize(13.5).LineHeight(swTitleLH / 13.5).TextColor(fg).MaxLines(1)
+					})
+					if b.Clicked() {
+						sub.back()
+					}
+					ui.Text(c, "/").FontSize(13.5).LineHeight(swTitleLH / 13.5).TextColor(p.Scrollbar).MaxLines(1)
+					name = sub.name
+				}
+				ui.Text(c, name).FontSize(13.5).FontWeight(600).LineHeight(swTitleLH / 13.5).TextColor(p.Foreground).MaxLines(1).Ellipsis("…")
 			})
 		})
 		a.w3SettingsStrip(c, p) // w3_settings.go
-		sc := ui.Scroll(c.Key("settings-content-" + s.tab)).Grow(1)
+		sc := ui.Scroll(c.Key("settings-content-" + view)).Grow(1)
 		if b := sc.Bounds(); b.H > 0 {
 			s.pageTop = b.Y // a page that fills the window (Providers) stops at its bottom
 		}
 		sc.Children(func() {
 			page := ui.Column(c).Padding(sgPageTop, sgPagePadX, sgPagePadY, sgPagePadX)
-			if s.viewTab != s.tab {
-				s.viewTab = s.tab
+			if s.viewTab != view {
+				s.viewTab = view
 				page.Jump(viewInKey{}, 0)
 			}
 			mgViewIn(page)

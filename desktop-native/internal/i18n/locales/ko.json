@@ -3709,9 +3709,6 @@
         "bots": {
             "title": "봇과 룸",
             "defaultModel": "기본 모델",
-            "proposals": "제안된 봇",
-            "approve": "승인",
-            "dismiss": "무시",
             "heading": "개인 봇",
             "badgeDefault": "기본",
             "unanswered": "지금 Alma 서버가 봇과 룸에 응답하지 않아요. Alma를 재시작하세요. 그래도 안 되면 최신 버전을 다시 설치하세요.",
@@ -3730,7 +3727,6 @@
                 "planner": "플래너",
                 "evaluator": "평가자"
             },
-            "namePlaceholder": "디자이너",
             "rolePlaceholder": "잘하는 일",
             "createBot": "봇 만들기",
             "openDM": "1:1 DM 열기",
@@ -3747,9 +3743,7 @@
             "enabledHint": "비활성화된 봇은 멘션에 답장하지 않고 룸에 참여하지 않아요.",
             "proactive": "능동 모드",
             "proactiveHint": "이 봇이 예약된 점검과 백그라운드 작업을 실행하도록 허용해요.",
-            "saveProfile": "프로필 저장",
             "soulPlaceholder": "이 봇의 페르소나, 역할, 강점, 한계를 정의하세요…",
-            "saveSoul": "SOUL.md 저장",
             "userTitle": "대화 상대 (USER.md)",
             "userPlaceholder": "상대의 이름, 부르는 방법… 비워 두면 내 프로필을 써요.",
             "groupMode": {
@@ -3782,13 +3776,7 @@
             "budget": "예산",
             "members": "멤버",
             "createRoom": "룸 만들기",
-            "msgCreated": "{{name}} 봇을 만들었어요",
-            "msgSavedProfile": "봇 프로필을 저장했어요",
-            "msgSavedSoul": "SOUL.md를 저장했어요",
-            "msgSavedUser": "USER.md를 저장했어요",
             "msgDeleted": "봇을 삭제했어요",
-            "msgProposalApproved": "제안을 승인했어요",
-            "msgProposalDismissed": "제안을 무시했어요",
             "msgJoinedGroup": "봇이 그룹 채팅에 참여했어요",
             "msgLeftGroup": "봇이 그룹 채팅에서 나갔어요",
             "errPickMember": "봇 멤버를 하나 이상 선택하세요",
@@ -3854,8 +3842,6 @@
             },
             "memory": {
                 "title": "메모리",
-                "saved": "MEMORY.md를 저장했어요",
-                "save": "MEMORY.md 저장",
                 "searchPlaceholder": "이 봇의 메모리 검색",
                 "placeholder": "이 봇이 항상 기억해야 할 내용…",
                 "notes": "일일 노트",
@@ -3881,7 +3867,15 @@
             "chooseAnother": "다른 사진 선택…",
             "addChat": "채팅 추가",
             "app": "앱",
-            "join": "참여"
+            "join": "참여",
+            "handle": "핸들",
+            "message": "메시지",
+            "saved": "저장됨",
+            "notSaved": "저장되지 않음",
+            "tabProfile": "프로필",
+            "tabChats": "채팅",
+            "turnOn": "켜기",
+            "turnOff": "끄기"
         }
     },
     "main": {
@@ -8276,7 +8270,8 @@
             "resetOrder": "기본 순서로 복원",
             "newRoomWith": "@{{slug}} 봇과 새 룸 만들기",
             "viewBubbles": "DM을 말풍선으로 표시",
-            "viewChat": "DM을 채팅 보기로 표시"
+            "viewChat": "DM을 채팅 보기로 표시",
+            "new": "새 봇 또는 룸"
         },
         "room": {
             "roleLead": "Lead",
@@ -8327,6 +8322,26 @@
             "autoThree": "{{a}}, {{b}} & {{c}}",
             "autoMore": "{{a}}, {{b}} 외 {{n}}명",
             "create": "룸 만들기"
+        },
+        "apply": {
+            "title": "지원한 봇",
+            "for": "{{project}} {{title}} 지원",
+            "as": "{{title}} 지원",
+            "row": "{{project}} {{title}} 지원",
+            "duties": "맡을 일",
+            "hire": "채용",
+            "notNeeded": "필요 없음",
+            "see": "보기",
+            "refused": "{{name}}은(는) 이 자리에 다시 지원하지 않아요",
+            "positions": "비어 있는 자리",
+            "switch": "봇의 지원 받기",
+            "switchDesc": "Alma가 하루에 한 번 프로젝트에 부족한 역할을 살펴보고, 알맞은 봇이 지원해요",
+            "look": "비어 있는 자리 찾기",
+            "lookNow": "지금 찾기",
+            "looking": "찾는 중…",
+            "none": "지금은 비어 있는 자리가 없어요",
+            "noModel": "Alma가 프로젝트를 살펴볼 수 있게 먼저 모델을 선택해 주세요",
+            "failed": "프로젝트를 살펴볼 수 없었어요. 나중에 다시 시도해 주세요."
         }
     },
     "cards": {

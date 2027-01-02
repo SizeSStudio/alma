@@ -3696,9 +3696,6 @@
         "bots": {
             "title": "Bot & phòng",
             "defaultModel": "Mô hình mặc định",
-            "proposals": "Bot được đề xuất",
-            "approve": "Phê duyệt",
-            "dismiss": "Bỏ qua",
             "heading": "Bot cá nhân",
             "badgeDefault": "Mặc định",
             "unanswered": "Máy chủ của Alma hiện không phản hồi cho bot và phòng. Hãy khởi động lại Alma; nếu vẫn không được, hãy cài lại phiên bản mới nhất.",
@@ -3717,7 +3714,6 @@
                 "planner": "Lập kế hoạch",
                 "evaluator": "Đánh giá"
             },
-            "namePlaceholder": "Nhà thiết kế",
             "rolePlaceholder": "Bot giỏi việc gì",
             "createBot": "Tạo bot",
             "openDM": "Mở DM 1:1",
@@ -3734,9 +3730,7 @@
             "enabledHint": "Bot đã tắt sẽ không trả lời khi được nhắc hoặc tham gia phòng.",
             "proactive": "Chủ động",
             "proactiveHint": "Cho phép bot này chạy các buổi kiểm tra theo lịch và tác vụ nền.",
-            "saveProfile": "Lưu hồ sơ",
             "soulPlaceholder": "Mô tả tính cách, vai trò, điểm mạnh và giới hạn của bot này…",
-            "saveSoul": "Lưu SOUL.md",
             "userTitle": "Ai trò chuyện với bot (USER.md)",
             "userPlaceholder": "Tên họ, cách xưng hô… Để trống: hồ sơ của chính bạn.",
             "groupMode": {
@@ -3769,13 +3763,7 @@
             "budget": "Ngân sách",
             "members": "Thành viên",
             "createRoom": "Tạo phòng",
-            "msgCreated": "Đã tạo bot {{name}}",
-            "msgSavedProfile": "Đã lưu hồ sơ bot",
-            "msgSavedSoul": "Đã lưu SOUL.md",
-            "msgSavedUser": "Đã lưu USER.md",
             "msgDeleted": "Đã xoá bot",
-            "msgProposalApproved": "Đã phê duyệt đề xuất",
-            "msgProposalDismissed": "Đã bỏ qua đề xuất",
             "msgJoinedGroup": "Bot đã tham gia trò chuyện nhóm",
             "msgLeftGroup": "Bot đã rời trò chuyện nhóm",
             "errPickMember": "Chọn ít nhất một bot thành viên",
@@ -3841,8 +3829,6 @@
             },
             "memory": {
                 "title": "Bộ nhớ",
-                "saved": "Đã lưu MEMORY.md",
-                "save": "Lưu MEMORY.md",
                 "searchPlaceholder": "Tìm trong bộ nhớ của bot này",
                 "placeholder": "Những gì bot này nên luôn ghi nhớ…",
                 "notes": "Ghi chú hằng ngày",
@@ -3868,7 +3854,15 @@
             "chooseAnother": "Chọn ảnh khác…",
             "addChat": "Thêm cuộc trò chuyện",
             "app": "Ứng dụng",
-            "join": "Tham gia"
+            "join": "Tham gia",
+            "handle": "Tên gọi",
+            "message": "Nhắn tin",
+            "saved": "Đã lưu",
+            "notSaved": "Chưa lưu",
+            "tabProfile": "Hồ sơ",
+            "tabChats": "Cuộc trò chuyện",
+            "turnOn": "Bật",
+            "turnOff": "Tắt"
         }
     },
     "main": {
@@ -8178,7 +8172,8 @@
             "newRoom": "Phòng mới",
             "newRoomWith": "Phòng mới với @{{slug}}",
             "viewBubbles": "Hiện DM dạng bong bóng",
-            "viewChat": "Hiện DM trong chế độ trò chuyện"
+            "viewChat": "Hiện DM trong chế độ trò chuyện",
+            "new": "Bot hoặc phòng mới"
         },
         "room": {
             "roleLead": "Trưởng",
@@ -8229,6 +8224,26 @@
             "autoThree": "{{a}}, {{b}} & {{c}}",
             "autoMore": "{{a}}, {{b}} & {{n}} nữa",
             "create": "Tạo phòng"
+        },
+        "apply": {
+            "title": "Ứng viên",
+            "for": "Ứng tuyển {{title}} cho {{project}}",
+            "as": "Ứng tuyển {{title}}",
+            "row": "{{title}} cho {{project}}",
+            "duties": "Việc sẽ làm",
+            "hire": "Nhận",
+            "notNeeded": "Không cần",
+            "see": "Xem",
+            "refused": "{{name}} sẽ không ứng tuyển vị trí này nữa",
+            "positions": "Vị trí trống",
+            "switch": "Cho bot ứng tuyển",
+            "switchDesc": "Mỗi ngày một lần, Alma xem dự án của bạn đang thiếu ai và một bot phù hợp sẽ ứng tuyển",
+            "look": "Tìm vị trí trống",
+            "lookNow": "Tìm ngay",
+            "looking": "Đang tìm…",
+            "none": "Hiện không có vị trí trống",
+            "noModel": "Hãy chọn một mô hình trước để Alma có thể xem dự án của bạn",
+            "failed": "Không xem được dự án của bạn. Hãy thử lại sau."
         }
     },
     "cards": {

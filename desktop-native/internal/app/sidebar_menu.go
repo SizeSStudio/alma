@@ -709,6 +709,12 @@ func (a *App) sbConfirms(c *ui.Context, p *theme.Palette) {
 	a.sbSmartOverlays(c, p)
 	a.botsSidebarDeleteDialog(c, p)
 	a.botRoomDialogs(c, p, "sb-room", &a.bots.roomAsk)
+	a.botCreateDialog(c, p, "sb-bot-new", &a.bots.create, func(b *api.BotProfile) {
+		if a.bots.create.room == "" {
+			a.openBotDM(b.ID)
+		}
+	})
+	a.botApplyDialog(c, p, "sb-bot-apply", &a.bots.apply)
 	s := &a.sb
 	if s.delID != "" {
 		s.delShown = s.delID

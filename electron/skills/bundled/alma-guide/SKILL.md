@@ -158,7 +158,11 @@ Sections, top to bottom, with what each holds:
 - **Agents** — the specialist roster subagents hand work to, and which
   backend `coder` subagents use (Coding agent).
 - **Bots & rooms** — bots with a name, face and model of their own, and rooms
-  where several of them talk together.
+  where several of them talk together. Once a day Alma looks at what the
+  user's projects need, and a bot applies for the position ("Applying as
+  designer for …"): it waits at the top of Bots in the sidebar, where
+  **Hire** makes it and **Not needed** means it won't ask again. **Look now**
+  looks at once; **Let bots apply** turns it off.
 - **Channels** — connect Alma to Telegram, Discord, Feishu, DingTalk, WeChat, email and
   others so people can talk to her there; bind a channel to a project.
 - **Projects** — folders Alma works in (chats in a project get the workspace

@@ -909,6 +909,8 @@ func (a *App) paletteAction(it *paletteActionItem) {
 		a.palRun("open-live-coding", it.tr)
 	case "action:legion":
 		a.lgOpen() // lg_page.go
+	case "action:new-bot":
+		a.bots.create.begin("") // bots_create.go
 	default:
 		a.palRun(it.id, it.tr)
 	}
@@ -934,6 +936,8 @@ func init() {
 			keywords: []string{"theme", "color", "scheme", "appearance"}, icon: piPalette},
 		paletteActionItem{id: "action:legion", labelKey: "legion.title", label: "Legion",
 			keywords: []string{"legion", "squad", "team", "agents", "deploy", "orchestrate", "军团", "部队"}, icon: lgIFlag},
+		paletteActionItem{id: "action:new-bot", labelKey: "settings.bots.newBot", label: "New bot",
+			keywords: []string{"bot", "new", "create", "hire", "assistant", "teammate"}, icon: bpIBot},
 	)
 }
 

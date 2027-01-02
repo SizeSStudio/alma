@@ -22,6 +22,7 @@ func init() {
 	for k, v := range map[string]any{
 		"general.theme":                        "system",
 		"general.autoStart":                    false,
+		"general.botApplications":              true,
 		"general.closeToTray":                  false,
 		minimizeToTrayPath:                     false, // menus_a3.go: off keeps minimize as it was
 		"general.startMinimized":               false,

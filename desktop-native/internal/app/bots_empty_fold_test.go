@@ -1,6 +1,7 @@
 package app
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/egoist/mygo/ui"
@@ -40,43 +41,56 @@ func TestBotsHeaderFoldsWithNoBots(t *testing.T) {
 		}
 		mvFrames(tt, 80)
 	}
-	if tt.HasText("New bot") {
-		t.Fatal("an empty Bots is open before anyone opened it")
+	// "New bot or room" is the + in the header.
+	hasNew := func() bool { return slices.Contains(tt.Texts(), "New bot") }
+	// The way to a first bot is in view before anyone looked for it.
+	if !hasNew() {
+		t.Fatalf("no way to a first bot: %q", tt.Texts())
+	}
+	mvShot(t, tt, "bots-empty-open")
+	click("Bots")
+	if a.settingsOpen || hasNew() || a.sbBotsOpen("bots") {
+		t.Fatalf("a click did not fold Bots (settings open %v): %q", a.settingsOpen, tt.Texts())
 	}
 	mvShot(t, tt, "bots-empty-shut")
 	click("Bots")
 	if a.settingsOpen {
 		t.Fatal("a click on Bots opened Settings")
 	}
-	if !tt.HasText("New bot") || !a.sbBotsOpen("bots") {
+	if !hasNew() || !a.sbBotsOpen("bots") {
 		t.Fatalf("Bots did not unfold: %q", tt.Texts())
 	}
-	mvShot(t, tt, "bots-empty-open")
-	click("Bots")
-	if a.settingsOpen || tt.HasText("New bot") || a.sbBotsOpen("bots") {
-		t.Fatalf("a second click did not fold Bots (settings open %v): %q", a.settingsOpen, tt.Texts())
-	}
 
-	// New bot is what opens Settings, on its form.
-	click("Bots")
+	// New bot opens its form, here.
 	click("New bot")
-	if !a.settingsOpen || a.settingsTab != "bots" || !pageState[botsSettingsState](&a.sw, "bots").newOpen {
-		t.Fatalf("New bot: settings open %v, tab %q", a.settingsOpen, a.settingsTab)
+	if a.settingsOpen || !a.bots.create.open {
+		t.Fatalf("New bot: settings open %v, form open %v", a.settingsOpen, a.bots.create.open)
 	}
 }
 
-// The bots waiting for a yes are what "(1 new)" counts: the group shows
-// where they are.
-func TestBotsEmptyShowsProposed(t *testing.T) {
+// The bots waiting for a yes are what "(1 new)" counts: unfolded, each is
+// there, and a click opens what it asks.
+func TestBotsEmptyShowsApplicants(t *testing.T) {
 	a, tt := beApp(t)
-	a.bots.proposals = []api.BotProposal{{ID: "p1", Status: "pending"}}
+	const row = "Designer for Magpie"
+	prop := api.BotProposal{ID: "p1", Status: "pending", Application: &api.BotApplication{Project: "Magpie", Title: "Designer"}}
+	prop.Input.Name = "Mira"
+	a.bots.proposals = []api.BotProposal{prop}
+	a.sbBotsSetOpen("bots", false)
+	mvFrames(tt, 80)
+	if !tt.HasText("Bots (1 new)") || tt.HasText(row) {
+		t.Fatalf("folded: %q", tt.Texts())
+	}
+	if err := tt.Click("Bots (1 new)"); err != nil {
+		t.Fatal(err)
+	}
 	mvFrames(tt, 80)
 	mvShot(t, tt, "bots-empty-proposed")
-	if err := tt.Click("Proposed bots"); err != nil {
+	if err := tt.Click(row); err != nil {
 		t.Fatal(err)
 	}
 	mvFrames(tt, 2)
-	if !a.settingsOpen || a.settingsTab != "bots" || pageState[botsSettingsState](&a.sw, "bots").newOpen {
-		t.Fatalf("Proposed bots: settings open %v, tab %q", a.settingsOpen, a.settingsTab)
+	if a.settingsOpen || a.bots.apply.id != "p1" {
+		t.Fatalf("applicant: settings open %v, sheet of %q", a.settingsOpen, a.bots.apply.id)
 	}
 }
