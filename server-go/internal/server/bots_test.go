@@ -164,3 +164,25 @@ func TestServerBotPromptOverridesBashEnvAndExternalGroups(t *testing.T) {
 	}
 	_ = jsonx.NewObject()
 }
+
+func TestRoomAuthorPersonalNoticeSource(t *testing.T) {
+	msg := jsonx.NewObject()
+	msg.Set("role", "assistant")
+
+	md := jsonx.NewObject()
+	personal := jsonx.NewObject()
+	personal.Set("kind", "herdr-done")
+	md.Set("personal", personal)
+
+	line := roomAuthor(msg, md)
+	if line.Kind != "bot" || line.Source != "personal-notice" {
+		t.Fatalf("roomAuthor(personal notice) = %+v, want Kind=bot Source=personal-notice", line)
+	}
+
+	// Explicit source takes precedence over personal fallback.
+	md.Set("source", "goal-task")
+	line = roomAuthor(msg, md)
+	if line.Source != "goal-task" {
+		t.Fatalf("roomAuthor(explicit source) = %+v, want Source=goal-task", line)
+	}
+}

@@ -1490,6 +1490,9 @@ func roomAuthor(msg, md *jsonx.Object) bots.RoomLine {
 	if md.Val("source") == "room-system" {
 		return bots.RoomLine{Kind: "system", Source: source}
 	}
+	if source == "" && md.Val("personal") != nil {
+		source = "personal-notice"
+	}
 	line := bots.RoomLine{Kind: "bot", Source: source}
 	if ba, ok := jsonx.AsObject(md.Val("botAuthor")); ok {
 		line.BotID, _ = ba.Val("botId").(string)

@@ -99,18 +99,22 @@ func TestRoomLoopStateSkipsGoalTaskReportsAndResumeHistory(t *testing.T) {
 	log := []RoomLine{
 		{Kind: "human", Seq: 1},
 		{Kind: "bot", BotID: "designer", Source: "goal-task", Seq: 2},
-		{Kind: "bot", BotID: "developer", Seq: 3},
-		{Kind: "bot", BotID: "designer", Seq: 4},
+		{Kind: "bot", BotID: "alma", Source: "personal-notice", Seq: 3},
+		{Kind: "bot", BotID: "developer", Seq: 4},
+		{Kind: "bot", BotID: "designer", Seq: 5},
 	}
 	if got, distinct := roomLoopState(log, 0); got != 2 || distinct != 2 {
 		t.Fatalf("loop state = %d/%d, want 2/2", got, distinct)
 	}
-	if got, distinct := roomLoopState(log, 3); got != 1 || distinct != 1 {
+	if got, distinct := roomLoopState(log, 4); got != 1 || distinct != 1 {
 		t.Fatalf("resumed loop state = %d/%d, want 1/1", got, distinct)
 	}
 }
 
 func TestRoomLoopCapAllowsConfiguredLimit(t *testing.T) {
+	if roomMaxLoopCap > roomLogWindow {
+		t.Fatalf("roomMaxLoopCap (%d) exceeds roomLogWindow (%d)", roomMaxLoopCap, roomLogWindow)
+	}
 	if got := clampTurnCap(40, roomHardLoopCap); got != 40 {
 		t.Fatalf("clampTurnCap(40) = %d, want 40", got)
 	}

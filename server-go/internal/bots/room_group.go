@@ -41,9 +41,9 @@ const (
 	// roomHardLoopCap bounds bot messages since the human's last word even
 	// while a goal is in flight (Cumora HARD_LOOP_CAP).
 	roomHardLoopCap = 20
-	// roomMaxLoopCap prevents an invalid room setting from creating an
-	// unbounded bot-only run while allowing larger rooms to opt in.
-	roomMaxLoopCap = 100
+	// roomMaxLoopCap bounds configured room limits to what roomLogWindow reads
+	// so every configured cap can trigger reliably without widening the window.
+	roomMaxLoopCap = roomLogWindow
 )
 
 var (
@@ -120,7 +120,7 @@ func lastHumanIndex(log []RoomLine) int {
 func roomLoopState(log []RoomLine, resetSeq int64) (sinceHuman, distinct int) {
 	seen := map[string]bool{}
 	for _, l := range log[lastHumanIndex(log)+1:] {
-		if l.Kind != "bot" || l.Source == "goal-task" || (resetSeq > 0 && l.Seq <= resetSeq) {
+		if l.Kind != "bot" || l.Source == "goal-task" || l.Source == "personal-notice" || (resetSeq > 0 && l.Seq <= resetSeq) {
 			continue
 		}
 		sinceHuman++
