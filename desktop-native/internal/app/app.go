@@ -468,6 +468,9 @@ func (a *App) Connect(base string) {
 			a.refreshAll()
 			a.openPathFlush()
 			a.rcRoot().updRestoreStep()
+			if a.aboutIsServers() {
+				a.rcAboutOnReconnect()
+			}
 		})
 		// Every (re)connect: a load that failed while the server was still
 		// starting, or changes made while disconnected, are picked up. The
