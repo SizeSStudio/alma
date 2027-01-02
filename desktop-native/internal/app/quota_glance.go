@@ -33,6 +33,9 @@ const (
 	quotaWinKey  = "alma-quota-windows"
 
 	quotaPanelW = 332
+	// quotaRowEnd is the room right of a row: the list's scroll bar (4 wide,
+	// 3 from the edge) stands in it, clear of the times at the row's end.
+	quotaRowEnd = 9.75
 	quotaNameW  = 96 // the windows' names, so every bar starts at one line
 	quotaLeftW  = 34
 	quotaResetW = 88
@@ -727,7 +730,7 @@ func (a *App) quotaPanel(c *ui.Context, p *theme.Palette, b ui.Element, f *quota
 				ui.Column(c).Children(func() {
 					for i, q := range list {
 						if i > 0 {
-							ui.Box(c.Key("line-"+q.ID)).Height(1).Shrink(0).Margin(0, 6.5).Background(p.Border.Alpha(0.6))
+							ui.Box(c.Key("line-"+q.ID)).Height(1).Shrink(0).Margin(0, quotaRowEnd, 0, 6.5).Background(p.Border.Alpha(0.6))
 						}
 						a.quotaRowDrag(a.quotaRow(c, p, q), f, q, list)
 					}
@@ -823,7 +826,7 @@ func (a *App) quotaRow(c *ui.Context, p *theme.Palette, q *api.QuotaAccount) ui.
 	small := func(text string, fg ui.Color) ui.Element {
 		return ui.Text(c, text).FontSize(11).LineHeight(lhXs).TextColor(fg).MaxLines(1).Ellipsis("…")
 	}
-	row := ui.Column(c.Key("acct-" + q.ID)).Padding(6.5).Gap(3.25)
+	row := ui.Column(c.Key("acct-"+q.ID)).Padding(6.5, quotaRowEnd, 6.5, 6.5).Gap(3.25)
 	row.Children(func() {
 		ui.Row(c).Height(19.5).Gap(6.5).AlignItems(ui.Center).Children(func() {
 			quotaIcon(c, p, q, 14)
@@ -1003,7 +1006,7 @@ func (a *App) quotaMachineSection(c *ui.Context, p *theme.Palette, g *quotaGlanc
 		return
 	}
 	if divider {
-		ui.Box(c.Key("line-machine")).Height(1).Shrink(0).Margin(0, 6.5).Background(p.Border.Alpha(0.6))
+		ui.Box(c.Key("line-machine")).Height(1).Shrink(0).Margin(0, quotaRowEnd, 0, 6.5).Background(p.Border.Alpha(0.6))
 	}
 	small := func(text string, fg ui.Color) ui.Element {
 		return ui.Text(c, text).FontSize(11).LineHeight(lhXs).TextColor(fg).MaxLines(1).Ellipsis("…")
@@ -1027,7 +1030,7 @@ func (a *App) quotaMachineSection(c *ui.Context, p *theme.Palette, g *quotaGlanc
 			})
 		})
 	}
-	ui.Column(c.Key("quota-machine")).Padding(6.5).Gap(4.5).Children(func() {
+	ui.Column(c.Key("quota-machine")).Padding(6.5, quotaRowEnd, 6.5, 6.5).Gap(4.5).Children(func() {
 		hdr := ui.ButtonBase(c.Key("mach-toggle")).Height(19.5).Gap(6.5).Radius(radiusSm).AlignItems(ui.Center).FillWidth().
 			Label(i18n.T("sidebar.quota.machine", "Machine"))
 		if hdr.Hovered() {
