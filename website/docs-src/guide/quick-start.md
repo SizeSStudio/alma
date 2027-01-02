@@ -30,7 +30,7 @@ You can start without an API key: switch the sidebar to its agents side and use 
 
 ## Step 2: Tool Model (you can skip this)
 
-The tool model does small jobs in the background: titles, memory, choosing tools. When none is set, Alma picks a fast, inexpensive one from the providers you have switched on.
+The tool model does small jobs in the background: titles, memory, choosing tools. When none is set, Alma picks a fast, inexpensive one from the OpenAI, Anthropic or Google provider you have switched on. If you only use other providers, choose one yourself.
 
 To choose it yourself:
 
