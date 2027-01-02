@@ -2815,6 +2815,12 @@
 "This file can't be read" = "이 파일을 읽을 수 없어요";
 "What it is good at" = "잘하는 일";
 "What it will do" = "맡을 일";
+"By itself, on a schedule" = "알아서 정기적으로 하는 일";
+"Position" = "직책";
+"Let it plan its own" = "스스로 정하게 하기";
+"Planning…" = "정하는 중…";
+"Nothing for it to look after yet" = "아직 정기적으로 살필 일이 없어요";
+"Couldn't plan its routines. Try again later." = "루틴을 정하지 못했어요. 나중에 다시 시도해 주세요.";
 "Bot role" = "역할";
 
 /* What an error says in a line */
