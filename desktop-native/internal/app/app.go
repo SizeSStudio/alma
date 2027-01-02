@@ -920,6 +920,7 @@ func (a *App) fetchThreadThen(id string, then func()) {
 				log.Printf("[thread-load] slow thread=%s elapsedMs=%d msgs=%d hasMore=%v", id, elapsed.Milliseconds(), len(snap.Messages), ts.lt.earlier > 0)
 			}
 			a.applySnapshot(ts, snap, requestedAt)
+			a.laneToRoom(id, &snap.Thread)
 		})
 	}()
 }
